@@ -1,0 +1,8 @@
+vendor: OnPoom Corporation
+name: MyKube Distribution
+version: v1.0.0
+website_url: https://mykube.axbase.co.kr
+documentation_url: https://mykube.axbase.co.kr/docs/
+type: distribution
+description: A hardened Kubernetes distribution based on RKE2 (CIS profile, SELinux, audit log, etcd snapshots), installed on Rocky Linux from a single bastion host with an interactive script and Ansible.
+contact_email_address: dts@onpoom.co.kr
