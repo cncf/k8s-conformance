@@ -1,0 +1,1369 @@
+Activated service account credentials for: [prow-build@k8s-infra-prow-build.iam.gserviceaccount.com]
++ WRAPPED_COMMAND_PID=28
++ wait 28
++ bash -c 'kubetest2 kops \
+  -v 2 \
+  --up --down \
+  --cloud-provider=aws \
+  --create-args="--image='\''099720109477/ubuntu/images/hvm-ssd-gp3/ubuntu-noble-24.04-amd64-server-20261120'\'' --channel=alpha --networking=calico --node-size=t3.large --control-plane-size=t3.large --set=cluster.spec.updatePolicy=external --set=cluster.spec.networking.calico.wireguardEnabled=false" \
+  --kops-version-marker=https://storage.googleapis.com/k8s-staging-kops/kops/releases/markers/master/latest-ci-updown-green.txt \
+  --kubernetes-version=https://dl.k8s.io/ci/latest-1.37.txt \
+  --test=kops \
+  -- \
+  --test-args="-test.timeout=200m" \
+  --test-package-url=https://dl.k8s.io \
+  --test-package-dir=ci \
+  --test-package-marker=latest-1.37.txt \
+  --focus-regex="\[Conformance\]" \
+  --skip-regex="\[NoSkip\]" \
+  --parallel=1
+'
+I1130 03:53:24.130350      36 app.go:63] The files in RunDir shall not be part of Artifacts
+I1130 03:53:24.130368      36 app.go:64] pass rundir-in-artifacts flag True for RunDir to be part of Artifacts
+I1130 03:53:24.130390      36 app.go:66] RunDir for this run: "/home/prow/go/src/k8s.io/kops/_rundir/3a1098d5-be1b-48c4-ba7b-ab49af6c96f3"
+I1130 03:53:24.133887      36 app.go:130] ID for this run: "3a1098d5-be1b-48c4-ba7b-ab49af6c96f3"
+I1130 03:53:24.133932      36 common.go:319] Using cluster name: e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+I1130 03:53:24.133972      36 http.go:37] curl https://dl.k8s.io/ci/latest-1.37.txt
+I1130 03:53:24.466772      36 local.go:45] ⚙️ ssh-keygen -t ed25519 -N  -q -f /tmp/kops/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io/id_ed25519
+I1130 03:53:24.471894      36 common.go:114] Using SSH keypair: [/tmp/kops/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io/id_ed25519,/tmp/kops/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io/id_ed25519.pub]
+I1130 03:53:24.471910      36 common.go:146] Using SSH user: [ubuntu]
+I1130 03:53:24.471972      36 http.go:37] curl https://storage.googleapis.com/k8s-staging-kops/kops/releases/markers/master/latest-ci-updown-green.txt
+I1130 03:53:24.586534      36 http.go:37] curl https://storage.googleapis.com/k8s-staging-kops/kops/releases/1.37.0-beta.2+v1.37.0-beta.1-515-g4776432e99/linux/amd64/kops
+I1130 03:53:25.345403      36 up.go:91] Cleaning up any leaked resources from previous cluster
+I1130 03:53:25.345440      36 local.go:45] ⚙️ /home/prow/go/src/k8s.io/kops/_rundir/3a1098d5-be1b-48c4-ba7b-ab49af6c96f3/kops get cluster e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io -ojson
+W1130 03:53:30.465536      36 state.go:46] failed to run /home/prow/go/src/k8s.io/kops/_rundir/3a1098d5-be1b-48c4-ba7b-ab49af6c96f3/kops get cluster e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io -ojson; stderr=Error: error reading cluster configuration "e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io": error reading s3://k8s-infra-kops-state-2127249516204658688/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io/config: getting location for bucket "k8s-infra-kops-state-2127249516204658688": operation error S3: HeadBucket, https response error StatusCode: 404, RequestID: AF8Y390J017EC7Q7, HostID: svVVYL03uTwmL9lpSKfsTrdUTP5arc25pu91MHtLbtVxZRdFNsmmvWxJ7511lCBiLKDU4vX2xsg=, NotFound: 
+I1130 03:53:30.465601      36 s3.go:103] Creating bucket k8s-infra-kops-state-2127249516204658688 in region eu-west-1
+I1130 03:53:31.242541      36 s3.go:142] Bucket k8s-infra-kops-state-2127249516204658688 created successfully
+I1130 03:53:31.242576      36 s3.go:103] Creating bucket k8s-infra-kops-discovery-2127249516204658688 in region eu-west-1
+I1130 03:53:32.015771      36 s3.go:142] Bucket k8s-infra-kops-discovery-2127249516204658688 created successfully
+I1130 03:53:42.834353      36 s3.go:162] Public read policy set on bucket k8s-infra-kops-discovery-2127249516204658688
+I1130 03:53:42.834369      36 http.go:37] curl https://ip.jsb.workers.dev
+I1130 03:53:42.870729      36 up.go:188] "no env file specified, skipping write of env file"
+I1130 03:53:42.870781      36 up.go:328] /home/prow/go/src/k8s.io/kops/_rundir/3a1098d5-be1b-48c4-ba7b-ab49af6c96f3/kops create cluster --name e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io --cloud aws --kubernetes-version https://dl.k8s.io/ci/v1.37.3-1+00c620d8d4ef0f --ssh-public-key /tmp/kops/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io/id_ed25519.pub --set cluster.spec.nodePortAccess=0.0.0.0/0 --set spec.containerd.configAdditions=plugins."io.containerd.grpc.v1.cri".containerd.runtimes.test-handler.runtime_type=io.containerd.runc.v2 --set spec.containerd.configAdditions=plugins."io.containerd.cri.v1.runtime".containerd.runtimes.test-handler.runtime_type=io.containerd.runc.v2 --discovery-store s3://k8s-infra-kops-discovery-2127249516204658688 --cloud-labels group=sig-cluster-lifecycle,subproject=kops,prow.k8s.io/job=e2e-kops-aws-conformance-1-37 --image=099720109477/ubuntu/images/hvm-ssd-gp3/ubuntu-noble-24.04-amd64-server-20261120 --channel=alpha --networking=calico --node-size=t3.large --control-plane-size=t3.large --set=cluster.spec.updatePolicy=external --set=cluster.spec.networking.calico.wireguardEnabled=false --admin-access 18.118.175.62/32 --control-plane-count 1 --control-plane-volume-size 48 --node-count 4 --node-volume-size 48 --zones eu-west-1c
+I1130 03:53:42.870788      36 local.go:45] ⚙️ /home/prow/go/src/k8s.io/kops/_rundir/3a1098d5-be1b-48c4-ba7b-ab49af6c96f3/kops create cluster --name e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io --cloud aws --kubernetes-version https://dl.k8s.io/ci/v1.37.3-1+00c620d8d4ef0f --ssh-public-key /tmp/kops/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io/id_ed25519.pub --set cluster.spec.nodePortAccess=0.0.0.0/0 --set spec.containerd.configAdditions=plugins."io.containerd.grpc.v1.cri".containerd.runtimes.test-handler.runtime_type=io.containerd.runc.v2 --set spec.containerd.configAdditions=plugins."io.containerd.cri.v1.runtime".containerd.runtimes.test-handler.runtime_type=io.containerd.runc.v2 --discovery-store s3://k8s-infra-kops-discovery-2127249516204658688 --cloud-labels group=sig-cluster-lifecycle,subproject=kops,prow.k8s.io/job=e2e-kops-aws-conformance-1-37 --image=099720109477/ubuntu/images/hvm-ssd-gp3/ubuntu-noble-24.04-amd64-server-20261120 --channel=alpha --networking=calico --node-size=t3.large --control-plane-size=t3.large --set=cluster.spec.updatePolicy=external --set=cluster.spec.networking.calico.wireguardEnabled=false --admin-access 18.118.175.62/32 --control-plane-count 1 --control-plane-volume-size 48 --node-count 4 --node-volume-size 48 --zones eu-west-1c
+I1130 03:53:42.902533      59 create_cluster.go:980] Using SSH public key: /tmp/kops/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io/id_ed25519.pub
+I1130 03:53:48.275750      59 new_cluster.go:1572] Cloud Provider ID: "aws"
+I1130 03:53:48.663260      59 subnets.go:248] Assigned CIDR 172.20.0.0/16 to subnet eu-west-1c
+Previewing changes that will be made:
+
+I1130 03:53:55.506262      59 create_kubecfg.go:126] no external API endpoints found; falling back to internal API endpoints
+I1130 03:53:55.506281      59 create_kubecfg.go:126] no external API endpoints found; falling back to internal API endpoints
+W1130 03:53:55.506287      59 create_kubecfg.go:131] Did not find API endpoint; may not be able to reach cluster
+W1130 03:53:55.596364      59 vfs_keystorereader.go:137] CA private key was not found
+
+*********************************************************************************
+
+A new kops version is available: 1.37.0
+Upgrading is recommended
+More information: https://github.com/kubernetes/kops/blob/master/permalinks/upgrade_kops.md#1.37.0
+
+*********************************************************************************
+
+
+*********************************************************************************
+
+A new kubernetes version is available: 1.37.3
+Upgrading is recommended (try kops upgrade cluster)
+
+More information: https://github.com/kubernetes/kops/blob/master/permalinks/upgrade_k8s.md#1.37.3
+
+*********************************************************************************
+
+W1130 03:53:57.292658      59 kopsassets.go:60] Using base url from env var: KOPS_BASE_URL="https://storage.googleapis.com/k8s-staging-kops/kops/releases/1.37.0-beta.2+v1.37.0-beta.1-515-g4776432e99"
+I1130 03:53:59.411346      59 executor.go:113] Tasks: 0 done / 128 total; 40 can run
+W1130 03:53:59.591280      59 vfs_keystorereader.go:137] CA private key was not found
+I1130 03:54:00.533219      59 executor.go:113] Tasks: 40 done / 128 total; 26 can run
+I1130 03:54:00.810043      59 executor.go:113] Tasks: 66 done / 128 total; 33 can run
+I1130 03:54:01.040982      59 executor.go:113] Tasks: 99 done / 128 total; 4 can run
+I1130 03:54:01.885565      59 executor.go:113] Tasks: 103 done / 128 total; 6 can run
+I1130 03:54:02.151570      59 executor.go:113] Tasks: 109 done / 128 total; 2 can run
+I1130 03:54:02.461865      59 executor.go:113] Tasks: 111 done / 128 total; 4 can run
+I1130 03:54:02.725756      59 executor.go:113] Tasks: 115 done / 128 total; 2 can run
+I1130 03:54:02.908950      59 executor.go:113] Tasks: 117 done / 128 total; 10 can run
+I1130 03:54:03.109718      59 executor.go:113] Tasks: 127 done / 128 total; 1 can run
+I1130 03:54:03.201247      59 executor.go:113] Tasks: 128 done / 128 total; 0 can run
+Will create resources:
+  AddonManifest/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io-addons-aws-cloud-controller.addons.k8s.io-k8s-1.18
+  	Location            	addons/aws-cloud-controller.addons.k8s.io/k8s-1.18.yaml
+
+  AddonManifest/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io-addons-aws-ebs-csi-driver.addons.k8s.io-k8s-1.17
+  	Location            	addons/aws-ebs-csi-driver.addons.k8s.io/k8s-1.17.yaml
+
+  AddonManifest/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io-addons-coredns.addons.k8s.io-k8s-1.12
+  	Location            	addons/coredns.addons.k8s.io/k8s-1.12.yaml
+
+  AddonManifest/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io-addons-dns-controller.addons.k8s.io-k8s-1.12
+  	Location            	addons/dns-controller.addons.k8s.io/k8s-1.12.yaml
+
+  AddonManifest/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io-addons-kops-controller.addons.k8s.io-k8s-1.16
+  	Location            	addons/kops-controller.addons.k8s.io/k8s-1.16.yaml
+
+  AddonManifest/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io-addons-kubelet-api.rbac.addons.k8s.io-k8s-1.9
+  	Location            	addons/kubelet-api.rbac.addons.k8s.io/k8s-1.9.yaml
+
+  AddonManifest/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io-addons-limit-range.addons.k8s.io
+  	Location            	addons/limit-range.addons.k8s.io/v1.5.0.yaml
+
+  AddonManifest/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io-addons-networking.projectcalico.org-k8s-1.25
+  	Location            	addons/networking.projectcalico.org/k8s-1.25.yaml
+
+  AddonManifest/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io-addons-node-termination-handler.aws-k8s-1.11
+  	Location            	addons/node-termination-handler.aws/k8s-1.11.yaml
+
+  AddonManifest/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io-addons-storage-aws.addons.k8s.io-v1.15.0
+  	Location            	addons/storage-aws.addons.k8s.io/v1.15.0.yaml
+
+  AutoscalingGroup/control-plane-eu-west-1c.masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	Granularity         	1Minute
+  	InstanceProtection  	false
+  	LaunchTemplate      	name:control-plane-eu-west-1c.masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	LoadBalancers       	[]
+  	MaxInstanceLifetime 	0
+  	MaxSize             	1
+  	Metrics             	[GroupDesiredCapacity, GroupInServiceInstances, GroupMaxSize, GroupMinSize, GroupPendingInstances, GroupStandbyInstances, GroupTerminatingInstances, GroupTotalInstances]
+  	MinSize             	1
+  	Subnets             	[name:eu-west-1c.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io]
+  	SuspendProcesses    	[]
+  	Tags                	{k8s.io/cluster-autoscaler/node-template/label/node.kubernetes.io/exclude-from-external-load-balancers: , kops.k8s.io/instancegroup: control-plane-eu-west-1c, Name: control-plane-eu-west-1c.masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io, KubernetesCluster: e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io, kubernetes.io/cluster/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io: owned, prow.k8s.io/job: e2e-kops-aws-conformance-1-37, k8s.io/cluster-autoscaler/node-template/label/kops.k8s.io/kops-controller-pki: , k8s.io/cluster-autoscaler/node-template/label/kops.k8s.io/instancegroup: control-plane-eu-west-1c, k8s.io/role/master: 1, k8s.io/role/control-plane: 1, group: sig-cluster-lifecycle, subproject: kops, aws-node-termination-handler/managed: , k8s.io/cluster-autoscaler/node-template/label/node-role.kubernetes.io/control-plane: }
+  	TargetGroups        	[name:kops-controller-e2e-e2e-k-lktdi5 id:kops-controller-e2e-e2e-k-lktdi5, name:tcp-e2e-e2e-kops-aws-conf-thbjc5 id:tcp-e2e-e2e-kops-aws-conf-thbjc5]
+
+  AutoscalingGroup/nodes-eu-west-1c.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	Granularity         	1Minute
+  	InstanceProtection  	false
+  	LaunchTemplate      	name:nodes-eu-west-1c.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	LoadBalancers       	[]
+  	MaxInstanceLifetime 	0
+  	MaxSize             	4
+  	Metrics             	[GroupDesiredCapacity, GroupInServiceInstances, GroupMaxSize, GroupMinSize, GroupPendingInstances, GroupStandbyInstances, GroupTerminatingInstances, GroupTotalInstances]
+  	MinSize             	4
+  	Subnets             	[name:eu-west-1c.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io]
+  	SuspendProcesses    	[]
+  	Tags                	{KubernetesCluster: e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io, kubernetes.io/cluster/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io: owned, group: sig-cluster-lifecycle, prow.k8s.io/job: e2e-kops-aws-conformance-1-37, k8s.io/cluster-autoscaler/node-template/label/kops.k8s.io/instancegroup: nodes-eu-west-1c, k8s.io/cluster-autoscaler/node-template/label/node-role.kubernetes.io/node: , k8s.io/role/node: 1, Name: nodes-eu-west-1c.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io, subproject: kops, aws-node-termination-handler/managed: , kops.k8s.io/instancegroup: nodes-eu-west-1c}
+  	TargetGroups        	[]
+
+  AutoscalingLifecycleHook/control-plane-eu-west-1c-NTHLifecycleHook
+  	ID                  	control-plane-eu-west-1c-NTHLifecycleHook
+  	AutoscalingGroup    	name:control-plane-eu-west-1c.masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io id:control-plane-eu-west-1c.masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	DefaultResult       	CONTINUE
+  	HeartbeatTimeout    	300
+  	LifecycleTransition 	autoscaling:EC2_INSTANCE_TERMINATING
+  	Enabled             	true
+
+  AutoscalingLifecycleHook/nodes-eu-west-1c-NTHLifecycleHook
+  	ID                  	nodes-eu-west-1c-NTHLifecycleHook
+  	AutoscalingGroup    	name:nodes-eu-west-1c.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io id:nodes-eu-west-1c.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	DefaultResult       	CONTINUE
+  	HeartbeatTimeout    	300
+  	LifecycleTransition 	autoscaling:EC2_INSTANCE_TERMINATING
+  	Enabled             	true
+
+  BootstrapChannel/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io-addons-bootstrap
+  	Location            	addons/bootstrap-channel.yaml
+
+  DHCPOptions/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	DomainName          	eu-west-1.compute.internal
+  	DomainNameServers   	AmazonProvidedDNS
+  	Shared              	false
+  	Tags                	{group: sig-cluster-lifecycle, prow.k8s.io/job: e2e-kops-aws-conformance-1-37, subproject: kops, Name: e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io, KubernetesCluster: e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io, kubernetes.io/cluster/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io: owned}
+
+  EBSVolume/c.etcd-events.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	AvailabilityZone    	eu-west-1c
+  	Encrypted           	true
+  	SizeGB              	20
+  	Tags                	{prow.k8s.io/job: e2e-kops-aws-conformance-1-37, k8s.io/role/master: 1, KubernetesCluster: e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io, subproject: kops, group: sig-cluster-lifecycle, k8s.io/etcd/events: c/c, k8s.io/role/control-plane: 1, kubernetes.io/cluster/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io: owned, Name: c.etcd-events.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io}
+  	VolumeIops          	3000
+  	VolumeThroughput    	125
+  	VolumeType          	gp3
+
+  EBSVolume/c.etcd-main.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	AvailabilityZone    	eu-west-1c
+  	Encrypted           	true
+  	SizeGB              	20
+  	Tags                	{kubernetes.io/cluster/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io: owned, KubernetesCluster: e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io, group: sig-cluster-lifecycle, k8s.io/role/control-plane: 1, Name: c.etcd-main.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io, prow.k8s.io/job: e2e-kops-aws-conformance-1-37, subproject: kops, k8s.io/etcd/main: c/c, k8s.io/role/master: 1}
+  	VolumeIops          	3000
+  	VolumeThroughput    	125
+  	VolumeType          	gp3
+
+  EventBridgeRule/e2e-e2e-kops-aws-conformance-1-37-d60ft6-ASGLifecycle
+  	EventPattern        	{"source":["aws.autoscaling"],"detail-type":["EC2 Instance-terminate Lifecycle Action"]}
+  	SQSQueue            	name:e2e-e2e-kops-aws-conformance-1-37-tests-kops-aws-k8s-io-nth
+  	Tags                	{Name: e2e-e2e-kops-aws-conformance-1-37-d60ft6-ASGLifecycle, KubernetesCluster: e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io, kubernetes.io/cluster/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io: owned, group: sig-cluster-lifecycle, prow.k8s.io/job: e2e-kops-aws-conformance-1-37, subproject: kops}
+
+  EventBridgeRule/e2e-e2e-kops-aws-conformance-1-37-d60ft6-InstanceScheduledChange
+  	EventPattern        	{"source": ["aws.health"],"detail-type": ["AWS Health Event"],"detail": {"service": ["EC2"],"eventTypeCategory": ["scheduledChange"]}}
+  	SQSQueue            	name:e2e-e2e-kops-aws-conformance-1-37-tests-kops-aws-k8s-io-nth
+  	Tags                	{Name: e2e-e2e-kops-aws-conformance-1-37-d60ft6-InstanceScheduledChange, KubernetesCluster: e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io, kubernetes.io/cluster/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io: owned, prow.k8s.io/job: e2e-kops-aws-conformance-1-37, subproject: kops, group: sig-cluster-lifecycle}
+
+  EventBridgeRule/e2e-e2e-kops-aws-conformance-1-37-d60ft6-InstanceStateChange
+  	EventPattern        	{"source": ["aws.ec2"],"detail-type": ["EC2 Instance State-change Notification"]}
+  	SQSQueue            	name:e2e-e2e-kops-aws-conformance-1-37-tests-kops-aws-k8s-io-nth
+  	Tags                	{Name: e2e-e2e-kops-aws-conformance-1-37-d60ft6-InstanceStateChange, KubernetesCluster: e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io, kubernetes.io/cluster/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io: owned, group: sig-cluster-lifecycle, prow.k8s.io/job: e2e-kops-aws-conformance-1-37, subproject: kops}
+
+  EventBridgeRule/e2e-e2e-kops-aws-conformance-1-37-d60ft6-SpotInterruption
+  	EventPattern        	{"source": ["aws.ec2"],"detail-type": ["EC2 Spot Instance Interruption Warning"]}
+  	SQSQueue            	name:e2e-e2e-kops-aws-conformance-1-37-tests-kops-aws-k8s-io-nth
+  	Tags                	{Name: e2e-e2e-kops-aws-conformance-1-37-d60ft6-SpotInterruption, KubernetesCluster: e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io, kubernetes.io/cluster/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io: owned, group: sig-cluster-lifecycle, prow.k8s.io/job: e2e-kops-aws-conformance-1-37, subproject: kops}
+
+  EventBridgeTarget/e2e-e2e-kops-aws-conformance-1-37-d60ft6-ASGLifecycle-Target
+  	Rule                	name:e2e-e2e-kops-aws-conformance-1-37-d60ft6-ASGLifecycle id:e2e-e2e-kops-aws-conformance-1-37-d60ft6-ASGLifecycle
+  	SQSQueue            	name:e2e-e2e-kops-aws-conformance-1-37-tests-kops-aws-k8s-io-nth
+
+  EventBridgeTarget/e2e-e2e-kops-aws-conformance-1-37-d60ft6-InstanceScheduledChange-Target
+  	Rule                	name:e2e-e2e-kops-aws-conformance-1-37-d60ft6-InstanceScheduledChange id:e2e-e2e-kops-aws-conformance-1-37-d60ft6-InstanceScheduledChange
+  	SQSQueue            	name:e2e-e2e-kops-aws-conformance-1-37-tests-kops-aws-k8s-io-nth
+
+  EventBridgeTarget/e2e-e2e-kops-aws-conformance-1-37-d60ft6-InstanceStateChange-Target
+  	Rule                	name:e2e-e2e-kops-aws-conformance-1-37-d60ft6-InstanceStateChange id:e2e-e2e-kops-aws-conformance-1-37-d60ft6-InstanceStateChange
+  	SQSQueue            	name:e2e-e2e-kops-aws-conformance-1-37-tests-kops-aws-k8s-io-nth
+
+  EventBridgeTarget/e2e-e2e-kops-aws-conformance-1-37-d60ft6-SpotInterruption-Target
+  	Rule                	name:e2e-e2e-kops-aws-conformance-1-37-d60ft6-SpotInterruption id:e2e-e2e-kops-aws-conformance-1-37-d60ft6-SpotInterruption
+  	SQSQueue            	name:e2e-e2e-kops-aws-conformance-1-37-tests-kops-aws-k8s-io-nth
+
+  IAMInstanceProfile/masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	Tags                	{kubernetes.io/cluster/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io: owned, group: sig-cluster-lifecycle, prow.k8s.io/job: e2e-kops-aws-conformance-1-37, subproject: kops, Name: masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io, KubernetesCluster: e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io}
+  	Shared              	false
+
+  IAMInstanceProfile/nodes.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	Tags                	{Name: nodes.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io, KubernetesCluster: e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io, kubernetes.io/cluster/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io: owned, group: sig-cluster-lifecycle, prow.k8s.io/job: e2e-kops-aws-conformance-1-37, subproject: kops}
+  	Shared              	false
+
+  IAMInstanceProfileRole/masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	InstanceProfile     	name:masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io id:masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	Role                	name:masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+
+  IAMInstanceProfileRole/nodes.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	InstanceProfile     	name:nodes.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io id:nodes.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	Role                	name:nodes.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+
+  IAMOIDCProvider/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	ClientIDs           	[amazonaws.com]
+  	Thumbprints         	[9e99a48a9960b14926bb7f3b02e22da2b0ab7280, a9d53002e97e00e043244f3d170d6f4c414104fd]
+  	URL                 	https://k8s-infra-kops-discovery-2127249516204658688.s3.eu-west-1.amazonaws.com/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	Tags                	{prow.k8s.io/job: e2e-kops-aws-conformance-1-37, subproject: kops, Name: e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io, KubernetesCluster: e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io, kubernetes.io/cluster/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io: owned, group: sig-cluster-lifecycle}
+
+  IAMRole/aws-cloud-controller-manager.kube-system.sa.e2e-e2e-kops--e5mv3k
+  	Tags                	{group: sig-cluster-lifecycle, prow.k8s.io/job: e2e-kops-aws-conformance-1-37, service-account.kops.k8s.io/name: aws-cloud-controller-manager, service-account.kops.k8s.io/namespace: kube-system, Name: aws-cloud-controller-manager.kube-system.sa.e2e-e2e-kops--e5mv3k, KubernetesCluster: e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io, kubernetes.io/cluster/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io: owned, subproject: kops}
+  	ExportWithID        	kube-system-aws-cloud-controller-manager
+
+  IAMRole/aws-node-termination-handler.kube-system.sa.e2e-e2e-kops--nkl27m
+  	Tags                	{service-account.kops.k8s.io/name: aws-node-termination-handler, service-account.kops.k8s.io/namespace: kube-system, Name: aws-node-termination-handler.kube-system.sa.e2e-e2e-kops--nkl27m, KubernetesCluster: e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io, kubernetes.io/cluster/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io: owned, prow.k8s.io/job: e2e-kops-aws-conformance-1-37, subproject: kops, group: sig-cluster-lifecycle}
+  	ExportWithID        	kube-system-aws-node-termination-handler
+
+  IAMRole/ebs-csi-controller-sa.kube-system.sa.e2e-e2e-kops-aws-con-j2gbp9
+  	Tags                	{kubernetes.io/cluster/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io: owned, group: sig-cluster-lifecycle, prow.k8s.io/job: e2e-kops-aws-conformance-1-37, subproject: kops, service-account.kops.k8s.io/name: ebs-csi-controller-sa, service-account.kops.k8s.io/namespace: kube-system, Name: ebs-csi-controller-sa.kube-system.sa.e2e-e2e-kops-aws-con-j2gbp9, KubernetesCluster: e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io}
+  	ExportWithID        	kube-system-ebs-csi-controller-sa
+
+  IAMRole/masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	Tags                	{group: sig-cluster-lifecycle, prow.k8s.io/job: e2e-kops-aws-conformance-1-37, subproject: kops, Name: masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io, KubernetesCluster: e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io, kubernetes.io/cluster/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io: owned}
+  	ExportWithID        	masters
+
+  IAMRole/nodes.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	Tags                	{Name: nodes.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io, KubernetesCluster: e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io, kubernetes.io/cluster/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io: owned, group: sig-cluster-lifecycle, prow.k8s.io/job: e2e-kops-aws-conformance-1-37, subproject: kops}
+  	ExportWithID        	nodes
+
+  IAMRolePolicy/aws-cloud-controller-manager.kube-system.sa.e2e-e2e-kops--e5mv3k
+  	Role                	name:aws-cloud-controller-manager.kube-system.sa.e2e-e2e-kops--e5mv3k
+  	Managed             	false
+
+  IAMRolePolicy/aws-node-termination-handler.kube-system.sa.e2e-e2e-kops--nkl27m
+  	Role                	name:aws-node-termination-handler.kube-system.sa.e2e-e2e-kops--nkl27m
+  	Managed             	false
+
+  IAMRolePolicy/ebs-csi-controller-sa.kube-system.sa.e2e-e2e-kops-aws-con-j2gbp9
+  	Role                	name:ebs-csi-controller-sa.kube-system.sa.e2e-e2e-kops-aws-con-j2gbp9
+  	Managed             	false
+
+  IAMRolePolicy/master-policyoverride
+  	Role                	name:masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	Managed             	true
+
+  IAMRolePolicy/masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	Role                	name:masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	Managed             	false
+
+  IAMRolePolicy/node-policyoverride
+  	Role                	name:nodes.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	Managed             	true
+
+  IAMRolePolicy/nodes.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	Role                	name:nodes.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	Managed             	false
+
+  InternetGateway/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	VPC                 	name:e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	Shared              	false
+  	Tags                	{prow.k8s.io/job: e2e-kops-aws-conformance-1-37, subproject: kops, Name: e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io, KubernetesCluster: e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io, kubernetes.io/cluster/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io: owned, group: sig-cluster-lifecycle}
+
+  Keypair/apiserver-aggregator-ca
+  	Subject             	cn=apiserver-aggregator-ca
+  	Issuer              	
+  	Type                	ca
+
+  Keypair/etcd-clients-ca
+  	Subject             	cn=etcd-clients-ca
+  	Issuer              	
+  	Type                	ca
+
+  Keypair/etcd-manager-ca-events
+  	Subject             	cn=etcd-manager-ca-events
+  	Issuer              	
+  	Type                	ca
+
+  Keypair/etcd-manager-ca-main
+  	Subject             	cn=etcd-manager-ca-main
+  	Issuer              	
+  	Type                	ca
+
+  Keypair/etcd-peers-ca-events
+  	Subject             	cn=etcd-peers-ca-events
+  	Issuer              	
+  	Type                	ca
+
+  Keypair/etcd-peers-ca-main
+  	Subject             	cn=etcd-peers-ca-main
+  	Issuer              	
+  	Type                	ca
+
+  Keypair/kubernetes-ca
+  	Subject             	cn=kubernetes-ca
+  	Issuer              	
+  	Type                	ca
+
+  Keypair/service-account
+  	Subject             	cn=service-account
+  	Issuer              	
+  	Type                	ca
+
+  LaunchTemplate/control-plane-eu-west-1c.masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	AssociatePublicIP   	true
+  	CPUCredits          	
+  	HTTPPutResponseHopLimit	1
+  	HTTPTokens          	required
+  	HTTPProtocolIPv6    	disabled
+  	IAMInstanceProfile  	name:masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io id:masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	ImageID             	099720109477/ubuntu/images/hvm-ssd-gp3/ubuntu-noble-24.04-amd64-server-20261120
+  	InstanceMonitoring  	false
+  	InstanceType        	t3.large
+  	IPv6AddressCount    	0
+  	RootVolumeIops      	3000
+  	RootVolumeSize      	48
+  	RootVolumeThroughput	125
+  	RootVolumeType      	gp3
+  	RootVolumeEncryption	true
+  	RootVolumeKmsKey    	
+  	SSHKey              	name:kubernetes.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io-d1:52:bc:a6:f4:b3:f1:bd:29:30:73:1b:da:c5:fc:fc id:kubernetes.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io-d1:52:bc:a6:f4:b3:f1:bd:29:30:73:1b:da:c5:fc:fc
+  	SecurityGroups      	[name:masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io]
+  	SpotPrice           	
+  	Tags                	{prow.k8s.io/job: e2e-kops-aws-conformance-1-37, subproject: kops, aws-node-termination-handler/managed: , k8s.io/cluster-autoscaler/node-template/label/node-role.kubernetes.io/control-plane: , k8s.io/role/control-plane: 1, KubernetesCluster: e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io, k8s.io/cluster-autoscaler/node-template/label/node.kubernetes.io/exclude-from-external-load-balancers: , k8s.io/cluster-autoscaler/node-template/label/kops.k8s.io/instancegroup: control-plane-eu-west-1c, k8s.io/cluster-autoscaler/node-template/label/kops.k8s.io/kops-controller-pki: , k8s.io/role/master: 1, kops.k8s.io/instancegroup: control-plane-eu-west-1c, Name: control-plane-eu-west-1c.masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io, kubernetes.io/cluster/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io: owned, group: sig-cluster-lifecycle}
+
+  LaunchTemplate/nodes-eu-west-1c.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	AssociatePublicIP   	true
+  	CPUCredits          	
+  	HTTPPutResponseHopLimit	1
+  	HTTPTokens          	required
+  	HTTPProtocolIPv6    	disabled
+  	IAMInstanceProfile  	name:nodes.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io id:nodes.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	ImageID             	099720109477/ubuntu/images/hvm-ssd-gp3/ubuntu-noble-24.04-amd64-server-20261120
+  	InstanceMonitoring  	false
+  	InstanceType        	t3.large
+  	IPv6AddressCount    	0
+  	RootVolumeIops      	3000
+  	RootVolumeSize      	48
+  	RootVolumeThroughput	125
+  	RootVolumeType      	gp3
+  	RootVolumeEncryption	true
+  	RootVolumeKmsKey    	
+  	SSHKey              	name:kubernetes.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io-d1:52:bc:a6:f4:b3:f1:bd:29:30:73:1b:da:c5:fc:fc id:kubernetes.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io-d1:52:bc:a6:f4:b3:f1:bd:29:30:73:1b:da:c5:fc:fc
+  	SecurityGroups      	[name:nodes.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io]
+  	SpotPrice           	
+  	Tags                	{Name: nodes-eu-west-1c.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io, subproject: kops, prow.k8s.io/job: e2e-kops-aws-conformance-1-37, aws-node-termination-handler/managed: , k8s.io/cluster-autoscaler/node-template/label/kops.k8s.io/instancegroup: nodes-eu-west-1c, k8s.io/role/node: 1, kops.k8s.io/instancegroup: nodes-eu-west-1c, KubernetesCluster: e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io, kubernetes.io/cluster/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io: owned, group: sig-cluster-lifecycle, k8s.io/cluster-autoscaler/node-template/label/node-role.kubernetes.io/node: }
+
+  ManagedFile/cluster-completed.spec
+  	Base                	s3://k8s-infra-kops-state-2127249516204658688/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	Location            	cluster-completed.spec
+
+  ManagedFile/discovery.json
+  	Base                	s3://k8s-infra-kops-discovery-2127249516204658688/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	Location            	.well-known/openid-configuration
+
+  ManagedFile/etcd-cluster-spec-events
+  	Base                	s3://k8s-infra-kops-state-2127249516204658688/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io/backups/etcd/events
+  	Location            	/control/etcd-cluster-spec
+
+  ManagedFile/etcd-cluster-spec-main
+  	Base                	s3://k8s-infra-kops-state-2127249516204658688/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io/backups/etcd/main
+  	Location            	/control/etcd-cluster-spec
+
+  ManagedFile/keys.json
+  	Base                	s3://k8s-infra-kops-discovery-2127249516204658688/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	Location            	openid/v1/jwks
+
+  ManagedFile/kops-version.txt
+  	Base                	s3://k8s-infra-kops-state-2127249516204658688/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	Location            	kops-version.txt
+
+  ManagedFile/manifests-channels-kops-channels
+  	Location            	manifests/channels/kops-channels.yaml
+
+  ManagedFile/manifests-etcdmanager-events-control-plane-eu-west-1c
+  	Location            	manifests/etcd/events-control-plane-eu-west-1c.yaml
+
+  ManagedFile/manifests-etcdmanager-main-control-plane-eu-west-1c
+  	Location            	manifests/etcd/main-control-plane-eu-west-1c.yaml
+
+  ManagedFile/manifests-static-kube-apiserver-healthcheck
+  	Location            	manifests/static/kube-apiserver-healthcheck.yaml
+
+  ManagedFile/nodeupconfig-control-plane-eu-west-1c
+  	Location            	igconfig/control-plane/control-plane-eu-west-1c/nodeupconfig.yaml
+
+  ManagedFile/nodeupconfig-nodes-eu-west-1c
+  	Location            	igconfig/node/nodes-eu-west-1c/nodeupconfig.yaml
+
+  NetworkLoadBalancer/api.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	LoadBalancerBaseName	api-e2e-e2e-kops-aws-conf-32s994
+  	SubnetMappings      	[{"Subnet":{"Name":"eu-west-1c.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io","ShortName":"eu-west-1c","Lifecycle":"Sync","ID":null,"VPC":{"Name":"e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io","Lifecycle":"Sync","ID":null,"CIDR":"172.20.0.0/16","AmazonIPv6":true,"IPv6CIDR":null,"EnableDNSHostnames":true,"EnableDNSSupport":true,"Shared":false,"Tags":{"KubernetesCluster":"e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io","Name":"e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io","group":"sig-cluster-lifecycle","kubernetes.io/cluster/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io":"owned","prow.k8s.io/job":"e2e-kops-aws-conformance-1-37","subproject":"kops"},"AssociateExtraCIDRBlocks":null},"VPCCIDRBlock":null,"AmazonIPv6CIDR":null,"AvailabilityZone":"eu-west-1c","CIDR":"172.20.0.0/16","IPv6CIDR":null,"ResourceBasedNaming":true,"AssignIPv6AddressOnCreation":false,"Shared":false,"Tags":{"KubernetesCluster":"e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io","Name":"eu-west-1c.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io","SubnetType":"Public","group":"sig-cluster-lifecycle","kubernetes.io/cluster/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io":"owned","kubernetes.io/role/elb":"1","kubernetes.io/role/internal-elb":"1","prow.k8s.io/job":"e2e-kops-aws-conformance-1-37","subproject":"kops"}},"PrivateIPv4Address":null,"AllocationID":null}]
+  	SecurityGroups      	[name:api-elb.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io]
+  	Scheme              	internet-facing
+  	CrossZoneLoadBalancing	true
+  	IpAddressType       	ipv4
+  	Tags                	{KubernetesCluster: e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io, kubernetes.io/cluster/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io: owned, prow.k8s.io/job: e2e-kops-aws-conformance-1-37, subproject: kops, group: sig-cluster-lifecycle, Name: api.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io}
+  	Type                	network
+  	VPC                 	name:e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	AccessLog           	{"Enabled":false,"S3BucketName":null,"S3BucketPrefix":null}
+  	WellKnownServices   	[kube-apiserver, kops-controller]
+
+  NetworkLoadBalancerListener/api.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io-3988
+  	NetworkLoadBalancer 	name:api.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io id:api.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	Port                	3988
+  	TargetGroup         	name:kops-controller-e2e-e2e-k-lktdi5 id:kops-controller-e2e-e2e-k-lktdi5
+  	SSLCertificateID    	
+  	SSLPolicy           	
+
+  NetworkLoadBalancerListener/api.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io-443
+  	NetworkLoadBalancer 	name:api.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io id:api.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	Port                	443
+  	TargetGroup         	name:tcp-e2e-e2e-kops-aws-conf-thbjc5 id:tcp-e2e-e2e-kops-aws-conf-thbjc5
+  	SSLCertificateID    	
+  	SSLPolicy           	
+
+  Route/0.0.0.0/0
+  	RouteTable          	name:e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	CIDR                	0.0.0.0/0
+  	InternetGateway     	name:e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+
+  Route/::/0
+  	RouteTable          	name:e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	IPv6CIDR            	::/0
+  	InternetGateway     	name:e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+
+  RouteTable/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	VPC                 	name:e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	Shared              	false
+  	Tags                	{Name: e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io, KubernetesCluster: e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io, kubernetes.io/cluster/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io: owned, subproject: kops, group: sig-cluster-lifecycle, prow.k8s.io/job: e2e-kops-aws-conformance-1-37, kubernetes.io/kops/role: public}
+
+  RouteTableAssociation/eu-west-1c.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	RouteTable          	name:e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	Subnet              	name:eu-west-1c.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+
+  SQS/e2e-e2e-kops-aws-conformance-1-37-tests-kops-aws-k8s-io-nth
+  	MessageRetentionPeriod	300
+  	Tags                	{subproject: kops, Name: e2e-e2e-kops-aws-conformance-1-37-tests-kops-aws-k8s-io-nth, KubernetesCluster: e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io, kubernetes.io/cluster/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io: owned, group: sig-cluster-lifecycle, prow.k8s.io/job: e2e-kops-aws-conformance-1-37}
+
+  SSHKey/kubernetes.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io-d1:52:bc:a6:f4:b3:f1:bd:29:30:73:1b:da:c5:fc:fc
+  	Shared              	false
+  	KeyFingerprint      	SHA256:a8GOA4lae1nOxMyh/6ZcBJszyx9718kzNWB/p3VVkCw
+  	Tags                	{group: sig-cluster-lifecycle, Name: e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io, KubernetesCluster: e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io, kubernetes.io/cluster/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io: owned, prow.k8s.io/job: e2e-kops-aws-conformance-1-37, subproject: kops}
+
+  Secret/admin
+
+  Secret/kube
+
+  Secret/kube-proxy
+
+  Secret/kubelet
+
+  Secret/system:controller_manager
+
+  Secret/system:dns
+
+  Secret/system:logging
+
+  Secret/system:monitoring
+
+  Secret/system:scheduler
+
+  SecurityGroup/api-elb.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	Description         	Security group for api ELB
+  	VPC                 	name:e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	RemoveExtraRules    	[port=443]
+  	Tags                	{prow.k8s.io/job: e2e-kops-aws-conformance-1-37, subproject: kops, Name: api-elb.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io, KubernetesCluster: e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io, kubernetes.io/cluster/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io: owned, group: sig-cluster-lifecycle}
+
+  SecurityGroup/masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	Description         	Security group for masters
+  	VPC                 	name:e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	RemoveExtraRules    	[port=22, port=443, port=2380, port=2381, port=3988, port=4001, port=4002, port=4789, port=179, port=8443, port=3:4, port=-1]
+  	Tags                	{Name: masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io, KubernetesCluster: e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io, kubernetes.io/cluster/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io: owned, group: sig-cluster-lifecycle, prow.k8s.io/job: e2e-kops-aws-conformance-1-37, subproject: kops}
+
+  SecurityGroup/nodes.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	Description         	Security group for nodes
+  	VPC                 	name:e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	RemoveExtraRules    	[port=22]
+  	Tags                	{Name: nodes.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io, KubernetesCluster: e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io, kubernetes.io/cluster/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io: owned, prow.k8s.io/job: e2e-kops-aws-conformance-1-37, subproject: kops, group: sig-cluster-lifecycle}
+
+  SecurityGroupRule/from-18.118.175.62/32-ingress-tcp-22to22-masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	SecurityGroup       	name:masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	CIDR                	18.118.175.62/32
+  	Protocol            	tcp
+  	FromPort            	22
+  	ToPort              	22
+  	Tags                	{Name: from-18.118.175.62/32-ingress-tcp-22to22-masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io, KubernetesCluster: e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io, kubernetes.io/cluster/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io: owned, group: sig-cluster-lifecycle, prow.k8s.io/job: e2e-kops-aws-conformance-1-37, subproject: kops}
+
+  SecurityGroupRule/from-18.118.175.62/32-ingress-tcp-22to22-nodes.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	SecurityGroup       	name:nodes.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	CIDR                	18.118.175.62/32
+  	Protocol            	tcp
+  	FromPort            	22
+  	ToPort              	22
+  	Tags                	{Name: from-18.118.175.62/32-ingress-tcp-22to22-nodes.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io, KubernetesCluster: e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io, kubernetes.io/cluster/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io: owned, subproject: kops, group: sig-cluster-lifecycle, prow.k8s.io/job: e2e-kops-aws-conformance-1-37}
+
+  SecurityGroupRule/from-18.118.175.62/32-ingress-tcp-443to443-api-elb.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	SecurityGroup       	name:api-elb.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	CIDR                	18.118.175.62/32
+  	Protocol            	tcp
+  	FromPort            	443
+  	ToPort              	443
+  	Tags                	{subproject: kops, Name: from-18.118.175.62/32-ingress-tcp-443to443-api-elb.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io, KubernetesCluster: e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io, kubernetes.io/cluster/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io: owned, group: sig-cluster-lifecycle, prow.k8s.io/job: e2e-kops-aws-conformance-1-37}
+
+  SecurityGroupRule/from-api-elb.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io-egress-all-0to0-0.0.0.0/0
+  	SecurityGroup       	name:api-elb.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	CIDR                	0.0.0.0/0
+  	Egress              	true
+  	Tags                	{group: sig-cluster-lifecycle, prow.k8s.io/job: e2e-kops-aws-conformance-1-37, subproject: kops, Name: from-api-elb.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io-egress-all-0to0-0.0.0.0/0, KubernetesCluster: e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io, kubernetes.io/cluster/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io: owned}
+
+  SecurityGroupRule/from-api-elb.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io-egress-all-0to0-::/0
+  	SecurityGroup       	name:api-elb.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	IPv6CIDR            	::/0
+  	Egress              	true
+  	Tags                	{subproject: kops, Name: from-api-elb.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io-egress-all-0to0-::/0, KubernetesCluster: e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io, kubernetes.io/cluster/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io: owned, group: sig-cluster-lifecycle, prow.k8s.io/job: e2e-kops-aws-conformance-1-37}
+
+  SecurityGroupRule/from-masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io-egress-all-0to0-0.0.0.0/0
+  	SecurityGroup       	name:masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	CIDR                	0.0.0.0/0
+  	Egress              	true
+  	Tags                	{group: sig-cluster-lifecycle, prow.k8s.io/job: e2e-kops-aws-conformance-1-37, subproject: kops, Name: from-masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io-egress-all-0to0-0.0.0.0/0, KubernetesCluster: e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io, kubernetes.io/cluster/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io: owned}
+
+  SecurityGroupRule/from-masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io-egress-all-0to0-::/0
+  	SecurityGroup       	name:masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	IPv6CIDR            	::/0
+  	Egress              	true
+  	Tags                	{group: sig-cluster-lifecycle, prow.k8s.io/job: e2e-kops-aws-conformance-1-37, subproject: kops, Name: from-masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io-egress-all-0to0-::/0, KubernetesCluster: e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io, kubernetes.io/cluster/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io: owned}
+
+  SecurityGroupRule/from-masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io-ingress-all-0to0-masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	SecurityGroup       	name:masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	SourceGroup         	name:masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	Tags                	{subproject: kops, Name: from-masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io-ingress-all-0to0-masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io, KubernetesCluster: e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io, kubernetes.io/cluster/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io: owned, group: sig-cluster-lifecycle, prow.k8s.io/job: e2e-kops-aws-conformance-1-37}
+
+  SecurityGroupRule/from-masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io-ingress-all-0to0-nodes.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	SecurityGroup       	name:nodes.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	SourceGroup         	name:masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	Tags                	{group: sig-cluster-lifecycle, Name: from-masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io-ingress-all-0to0-nodes.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io, KubernetesCluster: e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io, kubernetes.io/cluster/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io: owned, prow.k8s.io/job: e2e-kops-aws-conformance-1-37, subproject: kops}
+
+  SecurityGroupRule/from-nodes.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io-egress-all-0to0-0.0.0.0/0
+  	SecurityGroup       	name:nodes.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	CIDR                	0.0.0.0/0
+  	Egress              	true
+  	Tags                	{group: sig-cluster-lifecycle, Name: from-nodes.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io-egress-all-0to0-0.0.0.0/0, KubernetesCluster: e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io, kubernetes.io/cluster/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io: owned, prow.k8s.io/job: e2e-kops-aws-conformance-1-37, subproject: kops}
+
+  SecurityGroupRule/from-nodes.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io-egress-all-0to0-::/0
+  	SecurityGroup       	name:nodes.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	IPv6CIDR            	::/0
+  	Egress              	true
+  	Tags                	{group: sig-cluster-lifecycle, Name: from-nodes.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io-egress-all-0to0-::/0, KubernetesCluster: e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io, kubernetes.io/cluster/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io: owned, prow.k8s.io/job: e2e-kops-aws-conformance-1-37, subproject: kops}
+
+  SecurityGroupRule/from-nodes.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io-ingress-4-0to0-masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	SecurityGroup       	name:masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	Protocol            	4
+  	SourceGroup         	name:nodes.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	Tags                	{KubernetesCluster: e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io, kubernetes.io/cluster/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io: owned, group: sig-cluster-lifecycle, prow.k8s.io/job: e2e-kops-aws-conformance-1-37, subproject: kops, Name: from-nodes.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io-ingress-4-0to0-masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io}
+
+  SecurityGroupRule/from-nodes.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io-ingress-all-0to0-nodes.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	SecurityGroup       	name:nodes.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	SourceGroup         	name:nodes.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	Tags                	{group: sig-cluster-lifecycle, Name: from-nodes.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io-ingress-all-0to0-nodes.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io, KubernetesCluster: e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io, kubernetes.io/cluster/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io: owned, prow.k8s.io/job: e2e-kops-aws-conformance-1-37, subproject: kops}
+
+  SecurityGroupRule/from-nodes.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io-ingress-tcp-1to2379-masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	SecurityGroup       	name:masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	Protocol            	tcp
+  	FromPort            	1
+  	ToPort              	2379
+  	SourceGroup         	name:nodes.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	Tags                	{KubernetesCluster: e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io, kubernetes.io/cluster/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io: owned, group: sig-cluster-lifecycle, prow.k8s.io/job: e2e-kops-aws-conformance-1-37, subproject: kops, Name: from-nodes.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io-ingress-tcp-1to2379-masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io}
+
+  SecurityGroupRule/from-nodes.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io-ingress-tcp-2382to4000-masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	SecurityGroup       	name:masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	Protocol            	tcp
+  	FromPort            	2382
+  	ToPort              	4000
+  	SourceGroup         	name:nodes.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	Tags                	{group: sig-cluster-lifecycle, prow.k8s.io/job: e2e-kops-aws-conformance-1-37, subproject: kops, Name: from-nodes.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io-ingress-tcp-2382to4000-masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io, KubernetesCluster: e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io, kubernetes.io/cluster/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io: owned}
+
+  SecurityGroupRule/from-nodes.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io-ingress-tcp-4003to65535-masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	SecurityGroup       	name:masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	Protocol            	tcp
+  	FromPort            	4003
+  	ToPort              	65535
+  	SourceGroup         	name:nodes.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	Tags                	{kubernetes.io/cluster/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io: owned, group: sig-cluster-lifecycle, prow.k8s.io/job: e2e-kops-aws-conformance-1-37, subproject: kops, Name: from-nodes.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io-ingress-tcp-4003to65535-masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io, KubernetesCluster: e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io}
+
+  SecurityGroupRule/from-nodes.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io-ingress-udp-1to65535-masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	SecurityGroup       	name:masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	Protocol            	udp
+  	FromPort            	1
+  	ToPort              	65535
+  	SourceGroup         	name:nodes.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	Tags                	{KubernetesCluster: e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io, kubernetes.io/cluster/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io: owned, group: sig-cluster-lifecycle, prow.k8s.io/job: e2e-kops-aws-conformance-1-37, subproject: kops, Name: from-nodes.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io-ingress-udp-1to65535-masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io}
+
+  SecurityGroupRule/https-elb-to-master
+  	SecurityGroup       	name:masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	Protocol            	tcp
+  	FromPort            	443
+  	ToPort              	443
+  	SourceGroup         	name:api-elb.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+
+  SecurityGroupRule/icmp-pmtu-api-elb-18.118.175.62/32
+  	SecurityGroup       	name:api-elb.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	CIDR                	18.118.175.62/32
+  	Protocol            	icmp
+  	FromPort            	3
+  	ToPort              	4
+
+  SecurityGroupRule/icmp-pmtu-cp-to-elb
+  	SecurityGroup       	name:api-elb.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	Protocol            	icmp
+  	FromPort            	3
+  	ToPort              	4
+  	SourceGroup         	name:masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+
+  SecurityGroupRule/icmp-pmtu-elb-to-cp
+  	SecurityGroup       	name:masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	Protocol            	icmp
+  	FromPort            	3
+  	ToPort              	4
+  	SourceGroup         	name:api-elb.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+
+  SecurityGroupRule/kops-controller-elb-to-cp
+  	SecurityGroup       	name:masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	Protocol            	tcp
+  	FromPort            	3988
+  	ToPort              	3988
+  	SourceGroup         	name:api-elb.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+
+  SecurityGroupRule/node-to-elb
+  	SecurityGroup       	name:api-elb.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	SourceGroup         	name:nodes.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+
+  SecurityGroupRule/nodeport-tcp-external-to-node-0.0.0.0/0
+  	SecurityGroup       	name:nodes.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	CIDR                	0.0.0.0/0
+  	Protocol            	tcp
+  	FromPort            	30000
+  	ToPort              	32767
+
+  SecurityGroupRule/nodeport-udp-external-to-node-0.0.0.0/0
+  	SecurityGroup       	name:nodes.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	CIDR                	0.0.0.0/0
+  	Protocol            	udp
+  	FromPort            	30000
+  	ToPort              	32767
+
+  Subnet/eu-west-1c.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	ShortName           	eu-west-1c
+  	VPC                 	name:e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	AvailabilityZone    	eu-west-1c
+  	CIDR                	172.20.0.0/16
+  	ResourceBasedNaming 	true
+  	AssignIPv6AddressOnCreation	false
+  	Shared              	false
+  	Tags                	{kubernetes.io/cluster/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io: owned, prow.k8s.io/job: e2e-kops-aws-conformance-1-37, subproject: kops, SubnetType: Public, kubernetes.io/role/elb: 1, group: sig-cluster-lifecycle, kubernetes.io/role/internal-elb: 1, Name: eu-west-1c.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io, KubernetesCluster: e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io}
+
+  TargetGroup/kops-controller-e2e-e2e-k-lktdi5
+  	VPC                 	name:e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	Tags                	{Name: kops-controller-e2e-e2e-k-lktdi5, KubernetesCluster: e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io, kubernetes.io/cluster/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io: owned, group: sig-cluster-lifecycle, prow.k8s.io/job: e2e-kops-aws-conformance-1-37, subproject: kops}
+  	Port                	3988
+  	Protocol            	TCP
+  	Shared              	false
+  	Attributes          	{deregistration_delay.connection_termination.enabled: true, deregistration_delay.timeout_seconds: 30}
+  	Interval            	10
+  	HealthyThreshold    	2
+  	UnhealthyThreshold  	2
+  	HealthCheckProtocol 	HTTPS
+  	HealthCheckPath     	/healthz
+
+  TargetGroup/tcp-e2e-e2e-kops-aws-conf-thbjc5
+  	VPC                 	name:e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	Tags                	{subproject: kops, Name: tcp-e2e-e2e-kops-aws-conf-thbjc5, KubernetesCluster: e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io, kubernetes.io/cluster/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io: owned, group: sig-cluster-lifecycle, prow.k8s.io/job: e2e-kops-aws-conformance-1-37}
+  	Port                	443
+  	Protocol            	TCP
+  	Shared              	false
+  	Attributes          	{deregistration_delay.connection_termination.enabled: true, deregistration_delay.timeout_seconds: 30}
+  	Interval            	10
+  	HealthyThreshold    	2
+  	UnhealthyThreshold  	2
+  	HealthCheckProtocol 	TCP
+
+  VPC/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	CIDR                	172.20.0.0/16
+  	AmazonIPv6          	true
+  	EnableDNSHostnames  	true
+  	EnableDNSSupport    	true
+  	Shared              	false
+  	Tags                	{group: sig-cluster-lifecycle, prow.k8s.io/job: e2e-kops-aws-conformance-1-37, subproject: kops, Name: e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io, KubernetesCluster: e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io, kubernetes.io/cluster/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io: owned}
+
+  VPCAmazonIPv6CIDRBlock/AmazonIPv6
+  	VPC                 	name:e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	Shared              	false
+
+  VPCDHCPOptionsAssociation/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	VPC                 	name:e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	DHCPOptions         	name:e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+
+  WarmPool/control-plane-eu-west-1c.masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	Enabled             	false
+  	MinSize             	0
+  	AutoscalingGroup    	name:control-plane-eu-west-1c.masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io id:control-plane-eu-west-1c.masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+
+  WarmPool/nodes-eu-west-1c.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+  	Enabled             	false
+  	MinSize             	0
+  	AutoscalingGroup    	name:nodes-eu-west-1c.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io id:nodes-eu-west-1c.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+
+Must specify --yes to apply changes
+
+Cluster configuration has been created.
+
+Suggestions:
+ * list clusters with: kops get cluster
+ * edit this cluster with: kops edit cluster e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+ * edit your node instance group: kops edit ig --name=e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io nodes-eu-west-1c
+ * edit your control-plane instance group: kops edit ig --name=e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io control-plane-eu-west-1c
+
+Finally configure your cluster with: kops update cluster --name e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io --yes --admin
+
+I1130 03:54:03.211707      36 local.go:45] ⚙️ /home/prow/go/src/k8s.io/kops/_rundir/3a1098d5-be1b-48c4-ba7b-ab49af6c96f3/kops get instancegroups --name e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io -ojson
+I1130 03:54:08.899566      36 up.go:408] /home/prow/go/src/k8s.io/kops/_rundir/3a1098d5-be1b-48c4-ba7b-ab49af6c96f3/kops update cluster --name e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io --admin --yes
+I1130 03:54:08.899585      36 local.go:45] ⚙️ /home/prow/go/src/k8s.io/kops/_rundir/3a1098d5-be1b-48c4-ba7b-ab49af6c96f3/kops update cluster --name e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io --admin --yes
+I1130 03:54:15.207961      72 create_kubecfg.go:126] no external API endpoints found; falling back to internal API endpoints
+I1130 03:54:15.208054      72 create_kubecfg.go:126] no external API endpoints found; falling back to internal API endpoints
+W1130 03:54:15.208060      72 create_kubecfg.go:131] Did not find API endpoint; may not be able to reach cluster
+W1130 03:54:15.297283      72 vfs_keystorereader.go:137] CA private key was not found
+
+*********************************************************************************
+
+A new kops version is available: 1.37.0
+Upgrading is recommended
+More information: https://github.com/kubernetes/kops/blob/master/permalinks/upgrade_kops.md#1.37.0
+
+*********************************************************************************
+
+
+*********************************************************************************
+
+A new kubernetes version is available: 1.37.3
+Upgrading is recommended (try kops upgrade cluster)
+
+More information: https://github.com/kubernetes/kops/blob/master/permalinks/upgrade_k8s.md#1.37.3
+
+*********************************************************************************
+
+W1130 03:54:22.672516      72 kopsassets.go:60] Using base url from env var: KOPS_BASE_URL="https://storage.googleapis.com/k8s-staging-kops/kops/releases/1.37.0-beta.2+v1.37.0-beta.1-515-g4776432e99"
+I1130 03:54:25.403064      72 executor.go:113] Tasks: 0 done / 128 total; 40 can run
+W1130 03:54:25.579481      72 vfs_keystorereader.go:137] CA private key was not found
+W1130 03:54:25.667520      72 vfs_keystorereader.go:137] CA private key was not found
+I1130 03:54:25.667540      72 keypair.go:270] Issuing new certificate: "kubernetes-ca"
+I1130 03:54:25.761215      72 keypair.go:270] Issuing new certificate: "etcd-manager-ca-events"
+I1130 03:54:25.764619      72 keypair.go:270] Issuing new certificate: "service-account"
+I1130 03:54:25.770061      72 keypair.go:270] Issuing new certificate: "apiserver-aggregator-ca"
+I1130 03:54:25.770866      72 keypair.go:270] Issuing new certificate: "etcd-manager-ca-main"
+I1130 03:54:25.785941      72 keypair.go:270] Issuing new certificate: "etcd-peers-ca-events"
+I1130 03:54:25.786433      72 keypair.go:270] Issuing new certificate: "etcd-peers-ca-main"
+I1130 03:54:25.800540      72 keypair.go:270] Issuing new certificate: "etcd-clients-ca"
+I1130 03:54:27.489132      72 executor.go:113] Tasks: 40 done / 128 total; 26 can run
+I1130 03:54:29.146661      72 executor.go:113] Tasks: 66 done / 128 total; 33 can run
+I1130 03:54:30.155983      72 network_load_balancer.go:543] Waiting for load balancer "api-e2e-e2e-kops-aws-conf-32s994" to be created...
+I1130 03:57:10.707978      72 executor.go:113] Tasks: 99 done / 128 total; 4 can run
+I1130 03:57:12.183804      72 executor.go:113] Tasks: 103 done / 128 total; 6 can run
+I1130 03:57:13.660767      72 executor.go:113] Tasks: 109 done / 128 total; 2 can run
+I1130 03:57:15.119423      72 executor.go:113] Tasks: 111 done / 128 total; 4 can run
+I1130 03:57:15.585902      72 executor.go:113] Tasks: 115 done / 128 total; 2 can run
+I1130 03:57:15.715360      72 executor.go:113] Tasks: 117 done / 128 total; 10 can run
+I1130 03:57:16.605267      72 executor.go:113] Tasks: 127 done / 128 total; 1 can run
+I1130 03:57:16.881111      72 executor.go:113] Tasks: 128 done / 128 total; 0 can run
+I1130 03:57:16.881297      72 update_cluster.go:436] Exporting kubeconfig for cluster
+kOps has set your kubectl context to e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+
+Cluster is starting.  It should be ready in a few minutes.
+
+Suggestions:
+ * validate cluster: kops validate cluster --wait 10m
+ * list nodes: kubectl get nodes --show-labels
+ * ssh to a control-plane node: ssh -i ~/.ssh/id_rsa ubuntu@
+ * the ubuntu user is specific to Ubuntu. If not using Ubuntu please use the appropriate user based on your OS.
+ * read about installing addons at: https://kops.sigs.k8s.io/addons.
+
+I1130 03:57:27.354699      36 up.go:168] Using SSH user: [ubuntu]
+I1130 03:57:27.354809      36 up.go:439] /home/prow/go/src/k8s.io/kops/_rundir/3a1098d5-be1b-48c4-ba7b-ab49af6c96f3/kops validate cluster --name e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io --count 10 --wait 20m0s
+I1130 03:57:27.354819      36 local.go:45] ⚙️ /home/prow/go/src/k8s.io/kops/_rundir/3a1098d5-be1b-48c4-ba7b-ab49af6c96f3/kops validate cluster --name e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io --count 10 --wait 20m0s
+Validating cluster e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+
+INSTANCE GROUPS
+NAME				ROLE		MACHINETYPE	MIN	MAX	SUBNETS
+control-plane-eu-west-1c	ControlPlane	t3.large	1	1	eu-west-1c
+nodes-eu-west-1c		Node		t3.large	4	4	eu-west-1c
+
+NODE STATUS
+NAME	ROLE	READY
+
+VALIDATION ERRORS
+KIND		NAME							MESSAGE
+apiserver	e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io	error listing nodes: Get "https://api-e2e-e2e-kops-aws-conf-32s994-4b7e956999fc765b.elb.eu-west-1.amazonaws.com/api/v1/nodes": dial tcp 34.250.206.51:443: i/o timeout
+
+Validation Failed
+W1130 03:58:05.559418      79 validate_cluster.go:245] (will retry): cluster not yet healthy
+INSTANCE GROUPS
+NAME				ROLE		MACHINETYPE	MIN	MAX	SUBNETS
+control-plane-eu-west-1c	ControlPlane	t3.large	1	1	eu-west-1c
+nodes-eu-west-1c		Node		t3.large	4	4	eu-west-1c
+
+NODE STATUS
+NAME	ROLE	READY
+
+VALIDATION ERRORS
+KIND		NAME							MESSAGE
+apiserver	e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io	error listing nodes: Get "https://api-e2e-e2e-kops-aws-conf-32s994-4b7e956999fc765b.elb.eu-west-1.amazonaws.com/api/v1/nodes": net/http: TLS handshake timeout - error from a previous attempt: read tcp 10.128.3.80:48248->34.250.206.51:443: read: connection reset by peer
+
+Validation Failed
+W1130 03:58:48.279048      79 validate_cluster.go:245] (will retry): cluster not yet healthy
+INSTANCE GROUPS
+NAME				ROLE		MACHINETYPE	MIN	MAX	SUBNETS
+control-plane-eu-west-1c	ControlPlane	t3.large	1	1	eu-west-1c
+nodes-eu-west-1c		Node		t3.large	4	4	eu-west-1c
+
+NODE STATUS
+NAME			ROLE		READY
+i-061defb442b492100	control-plane	False
+
+VALIDATION ERRORS
+KIND	NAME						MESSAGE
+Machine	i-00253164e2a800525				machine "i-00253164e2a800525" has not yet joined cluster
+Machine	i-04208e6de63c07465				machine "i-04208e6de63c07465" has not yet joined cluster
+Machine	i-06e8c2c8008ee15a2				machine "i-06e8c2c8008ee15a2" has not yet joined cluster
+Machine	i-0e302e5d702729dbb				machine "i-0e302e5d702729dbb" has not yet joined cluster
+Node	i-061defb442b492100				node "i-061defb442b492100" of role "control-plane" is not ready
+Pod	kube-system/kube-scheduler-i-061defb442b492100	system-cluster-critical pod "kube-scheduler-i-061defb442b492100" is not ready (kube-scheduler)
+
+Validation Failed
+W1130 03:59:00.071678      79 validate_cluster.go:245] (will retry): cluster not yet healthy
+INSTANCE GROUPS
+NAME				ROLE		MACHINETYPE	MIN	MAX	SUBNETS
+control-plane-eu-west-1c	ControlPlane	t3.large	1	1	eu-west-1c
+nodes-eu-west-1c		Node		t3.large	4	4	eu-west-1c
+
+NODE STATUS
+NAME			ROLE		READY
+i-061defb442b492100	control-plane	False
+
+VALIDATION ERRORS
+KIND	NAME								MESSAGE
+Machine	i-00253164e2a800525						machine "i-00253164e2a800525" has not yet joined cluster
+Machine	i-04208e6de63c07465						machine "i-04208e6de63c07465" has not yet joined cluster
+Machine	i-06e8c2c8008ee15a2						machine "i-06e8c2c8008ee15a2" has not yet joined cluster
+Machine	i-0e302e5d702729dbb						machine "i-0e302e5d702729dbb" has not yet joined cluster
+Node	i-061defb442b492100						node "i-061defb442b492100" of role "control-plane" is not ready
+Pod	kube-system/aws-cloud-controller-manager-fgzgr			system-cluster-critical pod "aws-cloud-controller-manager-fgzgr" is pending
+Pod	kube-system/aws-node-termination-handler-5dfdc6f4f8-8ss69	system-cluster-critical pod "aws-node-termination-handler-5dfdc6f4f8-8ss69" is pending
+Pod	kube-system/calico-kube-controllers-747df5fff8-5q4cp		system-cluster-critical pod "calico-kube-controllers-747df5fff8-5q4cp" is pending
+Pod	kube-system/calico-node-72989					system-node-critical pod "calico-node-72989" is pending
+Pod	kube-system/coredns-6f59c687c9-l8qzt				system-cluster-critical pod "coredns-6f59c687c9-l8qzt" is pending
+Pod	kube-system/coredns-autoscaler-84b9686cf7-tf4sr			system-cluster-critical pod "coredns-autoscaler-84b9686cf7-tf4sr" is pending
+Pod	kube-system/ebs-csi-controller-77b5776b64-5d5z9			system-cluster-critical pod "ebs-csi-controller-77b5776b64-5d5z9" is pending
+Pod	kube-system/kops-controller-lmkwc				system-cluster-critical pod "kops-controller-lmkwc" is pending
+
+Validation Failed
+W1130 03:59:11.649604      79 validate_cluster.go:245] (will retry): cluster not yet healthy
+INSTANCE GROUPS
+NAME				ROLE		MACHINETYPE	MIN	MAX	SUBNETS
+control-plane-eu-west-1c	ControlPlane	t3.large	1	1	eu-west-1c
+nodes-eu-west-1c		Node		t3.large	4	4	eu-west-1c
+
+NODE STATUS
+NAME			ROLE		READY
+i-061defb442b492100	control-plane	False
+
+VALIDATION ERRORS
+KIND	NAME								MESSAGE
+Machine	i-00253164e2a800525						machine "i-00253164e2a800525" has not yet joined cluster
+Machine	i-04208e6de63c07465						machine "i-04208e6de63c07465" has not yet joined cluster
+Machine	i-06e8c2c8008ee15a2						machine "i-06e8c2c8008ee15a2" has not yet joined cluster
+Machine	i-0e302e5d702729dbb						machine "i-0e302e5d702729dbb" has not yet joined cluster
+Node	i-061defb442b492100						node "i-061defb442b492100" of role "control-plane" is not ready
+Pod	kube-system/aws-node-termination-handler-5dfdc6f4f8-8ss69	system-cluster-critical pod "aws-node-termination-handler-5dfdc6f4f8-8ss69" is pending
+Pod	kube-system/calico-kube-controllers-747df5fff8-5q4cp		system-cluster-critical pod "calico-kube-controllers-747df5fff8-5q4cp" is pending
+Pod	kube-system/calico-node-72989					system-node-critical pod "calico-node-72989" is pending
+Pod	kube-system/coredns-6f59c687c9-l8qzt				system-cluster-critical pod "coredns-6f59c687c9-l8qzt" is pending
+Pod	kube-system/coredns-autoscaler-84b9686cf7-tf4sr			system-cluster-critical pod "coredns-autoscaler-84b9686cf7-tf4sr" is pending
+Pod	kube-system/ebs-csi-controller-77b5776b64-5d5z9			system-cluster-critical pod "ebs-csi-controller-77b5776b64-5d5z9" is pending
+Pod	kube-system/kube-proxy-i-061defb442b492100			system-node-critical pod "kube-proxy-i-061defb442b492100" is pending
+
+Validation Failed
+W1130 03:59:23.077066      79 validate_cluster.go:245] (will retry): cluster not yet healthy
+INSTANCE GROUPS
+NAME				ROLE		MACHINETYPE	MIN	MAX	SUBNETS
+control-plane-eu-west-1c	ControlPlane	t3.large	1	1	eu-west-1c
+nodes-eu-west-1c		Node		t3.large	4	4	eu-west-1c
+
+NODE STATUS
+NAME			ROLE		READY
+i-061defb442b492100	control-plane	False
+
+VALIDATION ERRORS
+KIND	NAME								MESSAGE
+Machine	i-00253164e2a800525						machine "i-00253164e2a800525" has not yet joined cluster
+Machine	i-04208e6de63c07465						machine "i-04208e6de63c07465" has not yet joined cluster
+Machine	i-06e8c2c8008ee15a2						machine "i-06e8c2c8008ee15a2" has not yet joined cluster
+Machine	i-0e302e5d702729dbb						machine "i-0e302e5d702729dbb" has not yet joined cluster
+Node	i-061defb442b492100						node "i-061defb442b492100" of role "control-plane" is not ready
+Pod	kube-system/aws-node-termination-handler-5dfdc6f4f8-8ss69	system-cluster-critical pod "aws-node-termination-handler-5dfdc6f4f8-8ss69" is pending
+Pod	kube-system/calico-kube-controllers-747df5fff8-5q4cp		system-cluster-critical pod "calico-kube-controllers-747df5fff8-5q4cp" is pending
+Pod	kube-system/calico-node-72989					system-node-critical pod "calico-node-72989" is pending
+Pod	kube-system/coredns-6f59c687c9-l8qzt				system-cluster-critical pod "coredns-6f59c687c9-l8qzt" is pending
+Pod	kube-system/coredns-autoscaler-84b9686cf7-tf4sr			system-cluster-critical pod "coredns-autoscaler-84b9686cf7-tf4sr" is pending
+Pod	kube-system/ebs-csi-controller-77b5776b64-5d5z9			system-cluster-critical pod "ebs-csi-controller-77b5776b64-5d5z9" is pending
+Pod	kube-system/ebs-csi-node-lj2xl					system-node-critical pod "ebs-csi-node-lj2xl" is pending
+
+Validation Failed
+W1130 03:59:34.426155      79 validate_cluster.go:245] (will retry): cluster not yet healthy
+INSTANCE GROUPS
+NAME				ROLE		MACHINETYPE	MIN	MAX	SUBNETS
+control-plane-eu-west-1c	ControlPlane	t3.large	1	1	eu-west-1c
+nodes-eu-west-1c		Node		t3.large	4	4	eu-west-1c
+
+NODE STATUS
+NAME			ROLE		READY
+i-061defb442b492100	control-plane	False
+i-06e8c2c8008ee15a2	node		False
+
+VALIDATION ERRORS
+KIND	NAME								MESSAGE
+Machine	i-00253164e2a800525						machine "i-00253164e2a800525" has not yet joined cluster
+Machine	i-04208e6de63c07465						machine "i-04208e6de63c07465" has not yet joined cluster
+Machine	i-0e302e5d702729dbb						machine "i-0e302e5d702729dbb" has not yet joined cluster
+Node	i-061defb442b492100						node "i-061defb442b492100" of role "control-plane" is not ready
+Node	i-06e8c2c8008ee15a2						node "i-06e8c2c8008ee15a2" of role "node" is not ready
+Pod	kube-system/aws-node-termination-handler-5dfdc6f4f8-8ss69	system-cluster-critical pod "aws-node-termination-handler-5dfdc6f4f8-8ss69" is pending
+Pod	kube-system/calico-kube-controllers-747df5fff8-5q4cp		system-cluster-critical pod "calico-kube-controllers-747df5fff8-5q4cp" is pending
+Pod	kube-system/calico-node-72989					system-node-critical pod "calico-node-72989" is pending
+Pod	kube-system/calico-node-ctwkh					system-node-critical pod "calico-node-ctwkh" is pending
+Pod	kube-system/calico-node-tw49c					system-node-critical pod "calico-node-tw49c" is pending
+Pod	kube-system/coredns-6f59c687c9-l8qzt				system-cluster-critical pod "coredns-6f59c687c9-l8qzt" is pending
+Pod	kube-system/coredns-autoscaler-84b9686cf7-tf4sr			system-cluster-critical pod "coredns-autoscaler-84b9686cf7-tf4sr" is pending
+Pod	kube-system/ebs-csi-controller-77b5776b64-5d5z9			system-cluster-critical pod "ebs-csi-controller-77b5776b64-5d5z9" is pending
+Pod	kube-system/ebs-csi-node-lj2xl					system-node-critical pod "ebs-csi-node-lj2xl" is pending
+Pod	kube-system/ebs-csi-node-lpz27					system-node-critical pod "ebs-csi-node-lpz27" is pending
+Pod	kube-system/ebs-csi-node-x5z7j					system-node-critical pod "ebs-csi-node-x5z7j" is pending
+Pod	kube-system/kube-proxy-i-0e302e5d702729dbb			system-node-critical pod "kube-proxy-i-0e302e5d702729dbb" is pending
+
+Validation Failed
+W1130 03:59:45.956447      79 validate_cluster.go:245] (will retry): cluster not yet healthy
+INSTANCE GROUPS
+NAME				ROLE		MACHINETYPE	MIN	MAX	SUBNETS
+control-plane-eu-west-1c	ControlPlane	t3.large	1	1	eu-west-1c
+nodes-eu-west-1c		Node		t3.large	4	4	eu-west-1c
+
+NODE STATUS
+NAME			ROLE		READY
+i-00253164e2a800525	node		True
+i-04208e6de63c07465	node		True
+i-061defb442b492100	control-plane	True
+i-06e8c2c8008ee15a2	node		True
+i-0e302e5d702729dbb	node		True
+
+VALIDATION ERRORS
+KIND	NAME								MESSAGE
+Pod	kube-system/aws-node-termination-handler-5dfdc6f4f8-8ss69	system-cluster-critical pod "aws-node-termination-handler-5dfdc6f4f8-8ss69" is pending
+Pod	kube-system/calico-kube-controllers-747df5fff8-5q4cp		system-cluster-critical pod "calico-kube-controllers-747df5fff8-5q4cp" is pending
+Pod	kube-system/calico-node-72989					system-node-critical pod "calico-node-72989" is pending
+Pod	kube-system/calico-node-8w4xj					system-node-critical pod "calico-node-8w4xj" is pending
+Pod	kube-system/calico-node-8zxh5					system-node-critical pod "calico-node-8zxh5" is pending
+Pod	kube-system/calico-node-ctwkh					system-node-critical pod "calico-node-ctwkh" is pending
+Pod	kube-system/calico-node-tw49c					system-node-critical pod "calico-node-tw49c" is pending
+Pod	kube-system/coredns-6f59c687c9-l8qzt				system-cluster-critical pod "coredns-6f59c687c9-l8qzt" is pending
+Pod	kube-system/coredns-autoscaler-84b9686cf7-tf4sr			system-cluster-critical pod "coredns-autoscaler-84b9686cf7-tf4sr" is pending
+Pod	kube-system/ebs-csi-controller-77b5776b64-5d5z9			system-cluster-critical pod "ebs-csi-controller-77b5776b64-5d5z9" is pending
+Pod	kube-system/ebs-csi-node-gktp2					system-node-critical pod "ebs-csi-node-gktp2" is pending
+Pod	kube-system/ebs-csi-node-lj2xl					system-node-critical pod "ebs-csi-node-lj2xl" is pending
+Pod	kube-system/ebs-csi-node-lpz27					system-node-critical pod "ebs-csi-node-lpz27" is pending
+Pod	kube-system/ebs-csi-node-p654r					system-node-critical pod "ebs-csi-node-p654r" is pending
+Pod	kube-system/ebs-csi-node-x5z7j					system-node-critical pod "ebs-csi-node-x5z7j" is pending
+
+Validation Failed
+W1130 03:59:57.314581      79 validate_cluster.go:245] (will retry): cluster not yet healthy
+INSTANCE GROUPS
+NAME				ROLE		MACHINETYPE	MIN	MAX	SUBNETS
+control-plane-eu-west-1c	ControlPlane	t3.large	1	1	eu-west-1c
+nodes-eu-west-1c		Node		t3.large	4	4	eu-west-1c
+
+NODE STATUS
+NAME			ROLE		READY
+i-00253164e2a800525	node		True
+i-04208e6de63c07465	node		True
+i-061defb442b492100	control-plane	True
+i-06e8c2c8008ee15a2	node		True
+i-0e302e5d702729dbb	node		True
+
+VALIDATION ERRORS
+KIND	NAME							MESSAGE
+Pod	kube-system/calico-kube-controllers-747df5fff8-5q4cp	system-cluster-critical pod "calico-kube-controllers-747df5fff8-5q4cp" is not ready (calico-kube-controllers)
+Pod	kube-system/calico-node-8w4xj				system-node-critical pod "calico-node-8w4xj" is pending
+Pod	kube-system/calico-node-8zxh5				system-node-critical pod "calico-node-8zxh5" is not ready (calico-node)
+Pod	kube-system/calico-node-ctwkh				system-node-critical pod "calico-node-ctwkh" is not ready (calico-node)
+Pod	kube-system/calico-node-tw49c				system-node-critical pod "calico-node-tw49c" is not ready (calico-node)
+Pod	kube-system/coredns-6f59c687c9-l8qzt			system-cluster-critical pod "coredns-6f59c687c9-l8qzt" is not ready (coredns)
+Pod	kube-system/coredns-autoscaler-84b9686cf7-tf4sr		system-cluster-critical pod "coredns-autoscaler-84b9686cf7-tf4sr" is pending
+Pod	kube-system/ebs-csi-controller-77b5776b64-5d5z9		system-cluster-critical pod "ebs-csi-controller-77b5776b64-5d5z9" is pending
+Pod	kube-system/ebs-csi-node-gktp2				system-node-critical pod "ebs-csi-node-gktp2" is pending
+Pod	kube-system/ebs-csi-node-lj2xl				system-node-critical pod "ebs-csi-node-lj2xl" is pending
+Pod	kube-system/ebs-csi-node-lpz27				system-node-critical pod "ebs-csi-node-lpz27" is pending
+Pod	kube-system/ebs-csi-node-p654r				system-node-critical pod "ebs-csi-node-p654r" is pending
+Pod	kube-system/ebs-csi-node-x5z7j				system-node-critical pod "ebs-csi-node-x5z7j" is pending
+
+Validation Failed
+W1130 04:00:08.925541      79 validate_cluster.go:245] (will retry): cluster not yet healthy
+INSTANCE GROUPS
+NAME				ROLE		MACHINETYPE	MIN	MAX	SUBNETS
+control-plane-eu-west-1c	ControlPlane	t3.large	1	1	eu-west-1c
+nodes-eu-west-1c		Node		t3.large	4	4	eu-west-1c
+
+NODE STATUS
+NAME			ROLE		READY
+i-00253164e2a800525	node		True
+i-04208e6de63c07465	node		True
+i-061defb442b492100	control-plane	True
+i-06e8c2c8008ee15a2	node		True
+i-0e302e5d702729dbb	node		True
+
+VALIDATION ERRORS
+KIND	NAME				MESSAGE
+Pod	kube-system/calico-node-8w4xj	system-node-critical pod "calico-node-8w4xj" is not ready (calico-node)
+Pod	kube-system/calico-node-8zxh5	system-node-critical pod "calico-node-8zxh5" is not ready (calico-node)
+Pod	kube-system/calico-node-tw49c	system-node-critical pod "calico-node-tw49c" is not ready (calico-node)
+Pod	kube-system/ebs-csi-node-gktp2	system-node-critical pod "ebs-csi-node-gktp2" is pending
+
+Validation Failed
+W1130 04:00:20.400896      79 validate_cluster.go:245] (will retry): cluster not yet healthy
+INSTANCE GROUPS
+NAME				ROLE		MACHINETYPE	MIN	MAX	SUBNETS
+control-plane-eu-west-1c	ControlPlane	t3.large	1	1	eu-west-1c
+nodes-eu-west-1c		Node		t3.large	4	4	eu-west-1c
+
+NODE STATUS
+NAME			ROLE		READY
+i-00253164e2a800525	node		True
+i-04208e6de63c07465	node		True
+i-061defb442b492100	control-plane	True
+i-06e8c2c8008ee15a2	node		True
+i-0e302e5d702729dbb	node		True
+
+Your cluster e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io is ready
+I1130 04:00:31.758543      79 validate_cluster.go:233] (will retry): cluster passed validation 1 consecutive times
+INSTANCE GROUPS
+NAME				ROLE		MACHINETYPE	MIN	MAX	SUBNETS
+control-plane-eu-west-1c	ControlPlane	t3.large	1	1	eu-west-1c
+nodes-eu-west-1c		Node		t3.large	4	4	eu-west-1c
+
+NODE STATUS
+NAME			ROLE		READY
+i-00253164e2a800525	node		True
+i-04208e6de63c07465	node		True
+i-061defb442b492100	control-plane	True
+i-06e8c2c8008ee15a2	node		True
+i-0e302e5d702729dbb	node		True
+
+Your cluster e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io is ready
+I1130 04:00:43.195463      79 validate_cluster.go:233] (will retry): cluster passed validation 2 consecutive times
+INSTANCE GROUPS
+NAME				ROLE		MACHINETYPE	MIN	MAX	SUBNETS
+control-plane-eu-west-1c	ControlPlane	t3.large	1	1	eu-west-1c
+nodes-eu-west-1c		Node		t3.large	4	4	eu-west-1c
+
+NODE STATUS
+NAME			ROLE		READY
+i-00253164e2a800525	node		True
+i-04208e6de63c07465	node		True
+i-061defb442b492100	control-plane	True
+i-06e8c2c8008ee15a2	node		True
+i-0e302e5d702729dbb	node		True
+
+Your cluster e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io is ready
+I1130 04:00:54.629754      79 validate_cluster.go:233] (will retry): cluster passed validation 3 consecutive times
+INSTANCE GROUPS
+NAME				ROLE		MACHINETYPE	MIN	MAX	SUBNETS
+control-plane-eu-west-1c	ControlPlane	t3.large	1	1	eu-west-1c
+nodes-eu-west-1c		Node		t3.large	4	4	eu-west-1c
+
+NODE STATUS
+NAME			ROLE		READY
+i-00253164e2a800525	node		True
+i-04208e6de63c07465	node		True
+i-061defb442b492100	control-plane	True
+i-06e8c2c8008ee15a2	node		True
+i-0e302e5d702729dbb	node		True
+
+Your cluster e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io is ready
+I1130 04:01:05.985556      79 validate_cluster.go:233] (will retry): cluster passed validation 4 consecutive times
+INSTANCE GROUPS
+NAME				ROLE		MACHINETYPE	MIN	MAX	SUBNETS
+control-plane-eu-west-1c	ControlPlane	t3.large	1	1	eu-west-1c
+nodes-eu-west-1c		Node		t3.large	4	4	eu-west-1c
+
+NODE STATUS
+NAME			ROLE		READY
+i-00253164e2a800525	node		True
+i-04208e6de63c07465	node		True
+i-061defb442b492100	control-plane	True
+i-06e8c2c8008ee15a2	node		True
+i-0e302e5d702729dbb	node		True
+
+Your cluster e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io is ready
+I1130 04:01:17.362902      79 validate_cluster.go:233] (will retry): cluster passed validation 5 consecutive times
+INSTANCE GROUPS
+NAME				ROLE		MACHINETYPE	MIN	MAX	SUBNETS
+control-plane-eu-west-1c	ControlPlane	t3.large	1	1	eu-west-1c
+nodes-eu-west-1c		Node		t3.large	4	4	eu-west-1c
+
+NODE STATUS
+NAME			ROLE		READY
+i-00253164e2a800525	node		True
+i-04208e6de63c07465	node		True
+i-061defb442b492100	control-plane	True
+i-06e8c2c8008ee15a2	node		True
+i-0e302e5d702729dbb	node		True
+
+Your cluster e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io is ready
+I1130 04:01:28.918348      79 validate_cluster.go:233] (will retry): cluster passed validation 6 consecutive times
+INSTANCE GROUPS
+NAME				ROLE		MACHINETYPE	MIN	MAX	SUBNETS
+control-plane-eu-west-1c	ControlPlane	t3.large	1	1	eu-west-1c
+nodes-eu-west-1c		Node		t3.large	4	4	eu-west-1c
+
+NODE STATUS
+NAME			ROLE		READY
+i-00253164e2a800525	node		True
+i-04208e6de63c07465	node		True
+i-061defb442b492100	control-plane	True
+i-06e8c2c8008ee15a2	node		True
+i-0e302e5d702729dbb	node		True
+
+Your cluster e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io is ready
+I1130 04:01:40.221633      79 validate_cluster.go:233] (will retry): cluster passed validation 7 consecutive times
+INSTANCE GROUPS
+NAME				ROLE		MACHINETYPE	MIN	MAX	SUBNETS
+control-plane-eu-west-1c	ControlPlane	t3.large	1	1	eu-west-1c
+nodes-eu-west-1c		Node		t3.large	4	4	eu-west-1c
+
+NODE STATUS
+NAME			ROLE		READY
+i-00253164e2a800525	node		True
+i-04208e6de63c07465	node		True
+i-061defb442b492100	control-plane	True
+i-06e8c2c8008ee15a2	node		True
+i-0e302e5d702729dbb	node		True
+
+Your cluster e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io is ready
+I1130 04:01:51.605633      79 validate_cluster.go:233] (will retry): cluster passed validation 8 consecutive times
+INSTANCE GROUPS
+NAME				ROLE		MACHINETYPE	MIN	MAX	SUBNETS
+control-plane-eu-west-1c	ControlPlane	t3.large	1	1	eu-west-1c
+nodes-eu-west-1c		Node		t3.large	4	4	eu-west-1c
+
+NODE STATUS
+NAME			ROLE		READY
+i-00253164e2a800525	node		True
+i-04208e6de63c07465	node		True
+i-061defb442b492100	control-plane	True
+i-06e8c2c8008ee15a2	node		True
+i-0e302e5d702729dbb	node		True
+
+Your cluster e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io is ready
+I1130 04:02:03.002061      79 validate_cluster.go:233] (will retry): cluster passed validation 9 consecutive times
+INSTANCE GROUPS
+NAME				ROLE		MACHINETYPE	MIN	MAX	SUBNETS
+control-plane-eu-west-1c	ControlPlane	t3.large	1	1	eu-west-1c
+nodes-eu-west-1c		Node		t3.large	4	4	eu-west-1c
+
+NODE STATUS
+NAME			ROLE		READY
+i-00253164e2a800525	node		True
+i-04208e6de63c07465	node		True
+i-061defb442b492100	control-plane	True
+i-06e8c2c8008ee15a2	node		True
+i-0e302e5d702729dbb	node		True
+
+Your cluster e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io is ready
+I1130 04:02:14.360478      36 up.go:175] cluster reported as up
+I1130 04:02:14.360574      36 local.go:53] ⚙️ /go/bin/kubetest2-tester-kops --test-args=-test.timeout=200m --test-package-url=https://dl.k8s.io --test-package-dir=ci --test-package-marker=latest-1.37.txt --focus-regex=\[Conformance\] --skip-regex=\[NoSkip\] --parallel=1
+I1130 04:02:14.412123      87 tester.go:77] Adding --host=https://api-e2e-e2e-kops-aws-conf-32s994-4b7e956999fc765b.elb.eu-west-1.amazonaws.com
+I1130 04:02:19.949096      87 tester.go:160] Setting --provider=aws
+I1130 04:02:25.652983      87 tester.go:179] Setting --gce-zone=eu-west-1c
+I1130 04:02:31.364441      87 tester.go:204] Setting -num-nodes=4
+I1130 04:02:31.364471      87 tester.go:280] Setting --cluster-tag=e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+I1130 04:02:31.364478      87 tester.go:264] Setting --gce-region=eu-west-1
+I1130 04:02:31.364487      87 tester.go:233] Setting --gce-multizone=false
+I1130 04:02:31.364496      87 tester.go:412] Setting --non-blocking-taints=node-role.kubernetes.io/master,node-role.kubernetes.io/api-server,node-role.kubernetes.io/control-plane
+I1130 04:02:31.364748      87 tester.go:482] Setting  --storage.testdriver=/tmp/csi-manifests-2465288203/driver.yaml
+I1130 04:02:31.364768      87 ginkgo.go:135] Using kubeconfig at /root/.kube/config
+I1130 04:02:31.559701      87 package.go:51] Test package version was not specified. Defaulting to version from latest-1.37.txt: v1.37.3-1+00c620d8d4ef0f
+I1130 04:02:31.559772      87 package.go:201] Downloading test tar ball from: https://dl.k8s.io/ci/v1.37.3-1+00c620d8d4ef0f/kubernetes-test-linux-amd64.tar.gz
+I1130 04:02:33.622106      87 ginkgo.go:104] Running ginkgo test as /home/prow/go/src/k8s.io/kops/_rundir/3a1098d5-be1b-48c4-ba7b-ab49af6c96f3/ginkgo [--no-color --nodes=1 /home/prow/go/src/k8s.io/kops/_rundir/3a1098d5-be1b-48c4-ba7b-ab49af6c96f3/e2e.test -- --kubeconfig=/root/.kube/config --kubectl-path=/home/prow/go/src/k8s.io/kops/_rundir/3a1098d5-be1b-48c4-ba7b-ab49af6c96f3/kubectl --ginkgo.skip=\[NoSkip\] --ginkgo.focus=\[Conformance\] --ginkgo.label-filter= --provider= --report-dir=/logs/artifacts --ginkgo.timeout=24h0m0s -test.timeout=200m --host=https://api-e2e-e2e-kops-aws-conf-32s994-4b7e956999fc765b.elb.eu-west-1.amazonaws.com --provider=aws --gce-zone=eu-west-1c -num-nodes=4 --cluster-tag=e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io --gce-region=eu-west-1 --gce-multizone=false --non-blocking-taints=node-role.kubernetes.io/master,node-role.kubernetes.io/api-server,node-role.kubernetes.io/control-plane --storage.testdriver=/tmp/csi-manifests-2465288203/driver.yaml --disable-log-dump]
+  I1130 04:02:33.710823     145 external.go:212] Driver loaded from path [/tmp/csi-manifests-2465288203/driver.yaml]: &{DriverInfo:{Name:ebs.csi.aws.com InTreePluginName: TestTags:[] MaxFileSize:0 SupportedSizeRange:{Max:16Ti Min:1Gi Step:} SupportedFsType:map[:{} ext4:{} xfs:{}] SupportedMountOption:map[dirsync:{}] RequiredMountOption:map[] Capabilities:map[block:true controllerExpansion:true exec:true fsGroup:true multipods:true nodeExpansion:true offlineExpansion:true onlineExpansion:true persistence:true pvcDataSource:false snapshotDataSource:true topology:true volumeLimits:true] RequiredAccessModes:[] TopologyKeys:[topology.ebs.csi.aws.com/zone] NumAllowedTopologies:0 StressTestOptions:<nil> VolumeSnapshotStressTestOptions:<nil> VolumeModifyStressTestOptions:<nil> PerformanceTestOptions:<nil> VolumeGroupSnapshotStressTestOptions:<nil>} StorageClass:{FromName:false FromFile:/tmp/csi-manifests-2465288203/sc.yaml FromExistingClassName:} VolumeAttributesClass:{FromFile: FromExistingClassName:} SnapshotClass:{FromName:false FromFile: FromExistingClassName:} GroupSnapshotClass:{FromName:false FromFile: FromExistingClassName:} InlineVolumes:[] ClientNodeName: NodeSelectors:map[] Timeouts:map[]}
+  I1130 04:02:34.000057     145 e2e.go:109] Starting e2e run "9d8d6570-a532-45db-a1c9-fa8e76ae0472" on Ginkgo node 1
+Running Suite: Kubernetes e2e suite - /home/prow/go/src/k8s.io/kops/_rundir/3a1098d5-be1b-48c4-ba7b-ab49af6c96f3
+================================================================================================================
+Random Seed: 1796011353 - will randomize all specs
+
+Will run 462 of 3362 specs
+SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS•SSSSSSSSSSSSSSSSSSSSSSSSSSSSS•SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS•SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS•SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS•SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS•SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS•••S•SSSSSSSSSS•SSS•••SSSSSSSSSSSSSS•SSSSSSSSSS•SSSSSSSSSSSS•S••SS•SSSSSSSSSSSS•SSSS•SSSSSS••SSSSSSS•SSSSSSSSSSS••SSSS•SSSSSSS•SS••SSSSS•SS•SSS•SSSSSSSSSSS•SSS•S•SS•SSSSSSSSSS••S••SSSSSSSSSSSSS•SSSSSS••SS•SS•SSSS•SSSS•S•SSSS•SSSS•S•SSSSS•SSSSSSSSSSSS•S•SSSSS•SSSS•SSSSSSSSS•SSS••SSSSSSSSS•SSSSSSS•••SSSSSSSSSSSSS•SSSSSSS•SSSS•SSSS•S•S•SSSS•SSS•SS•SSSSSS•SS••S•SSS•SSSSSS•SSSSSS•SSSSSSSSSSSSSSSSS•S•SSSSSS•S•••SSS•SSSSSSSSSSS••SSSS•SSSSSSSSS•SSSSSSSSSSS••SSSS••SSSSSSSSSSSSSS•SSSSSSSSS•SSSSSSSSSS•SSSSSSSSS•SSSSSSSS••SSSSS•SS•SSSSSSSS•SSSSSSSSS•S•SSSS•SS••SSSSSSSSSS••SS•S•SSSSSSSS•SSSSSS•SSS•SSSSSSSSSSS•••SSS•SSSSSSS•SSSSSSSSSS•SSSSSSS•SS•S••S•SSSSS•S••SSSSSS•SSS••SSSSSS•SSSS•SSS•SS•SS•SSSSSS•SS•SS•S•SSSSSSSSSS•SS•SSSSSSSSSSSSSSSS•SSS•SSS•SSSSSSSSSSS•S•SSS••SSSSSSSS••SSSSSSSSSSSSSSSS•S•SSSS•S•SSSSS•SSSSS•S•SSSSSS•SSSS•SSSSSSSSSSSSSS••SSS•SSSSS••SS••SSSSS•SSSSSSSS•S•SSSS•SSSSSSSS•SSS•SSSSS•SSS•SSSSSS•S•S••SSS•SSS•SSS•SSSSSSSSS•SSSSSSSSSSSSSSSSSSSSSSS••SSSSSSSSSSSSS•SSSS•S•SSSSSSSS•SSSSSSS•SSSSSSSSSSS•SSSSSSSSSSSSS•S•S••SSSSSSSSS•SS•SS•S•SSSSSSSSSSS•SSSSSSSS••SSSSSSSSSSSSSSSSSSSSSSSS•SSS•••SS•SSSSSSSS••SSSSS•SSSSSSSSSSSSSSSSSSSSS••S••SS••S•SSSSSSSSS••SSSS•SSSSSSS•S•SSSS••SSSSSSSS•S•SS•SSSSSSSSSS•SS•SSSSSS•SSSSS•SSS•SSSS•SSSSSSSSS•SS•SSSSSSSSSS••SSSS••S•SSSSSSSSS•SSSS•SSSSSSSSSSSSSSS•S•SSSS•SS•SSSSS•SSSSS•SS•SSSSSSSSSSSSSSS•SSSSSSSSSSSSS•SSSSSSSSSSSS•SSS•SSS•SSSSSSSSSS•S•SSSSSSSS••SSSSSSS•SSSSSSSSS•••SSSSS••SS••SSSSSSSSSSSSS•SSSSSSSS•SS•SSSSSSSSSSSSSSSSSSSSS•SSSSSSSSSSSSSSSSSSSSS••SSS•SS•SSSSS••SSS•S•SSS••S•S••SS•SSS••SS••SSSS••SSSS•SSSS•SSSSSSSSSSS•SSSSS•SSSSS•SSS•SSS•S••SSSSSS•SSSSSSSSSSSSSSSS•SSSS•S•SS•SSSSSSSS•SSSSS•SSSS•SSSS•SSSSS•SSSS•SSSSSSSSSSSSS•S••S•SSSSSSSSSSSSSSSS•SSS•SSSSS•SSSSSSSSS•SSS•S•SSSSSSSSS•SSSSSSS•SSSSS•SSSS•SS•SSSS•SS•SS•SS•SSSS•SSSSS•SSSSSSSSSSSS•SSSSSS•SS•SSSSSSSS•SSSSSSSSSSSSS•SSSSSSSSS•SSSSSSSSSSS••S•SSS•SSSSSSS••SSSSSSSSSSSSSSSSSSSSSSSSSSS•SS•SSSSS•S•••SSSSS•SS•SSSSSS•SSSSSSS•SS•S•S•SSS•SSSSSSSS•SSSS•SSSSSSS••SSSSSSSS•SS•SSSSSSSSSSSSSSSSSSS•SSSSSSSSSSSSSSS•SSSS•SSSSSSSSSS•SSSSSSSSSSSSS••S•SSSSSSSSSSSSS•••SS•SS•SS••SSSSSSSSS•••SSSSSSS•S•S•SSS•SSSSSSSSSSSSSS•SSSSS•SSSSSSSSSSSSSSSS•SS•S•SSSSS•SSSSSS•SSS•S•SSSSSSSSSSS•SSS•SS•SS•SS•SSS•SSSS••SSSSSSSS•SS•SSSSSS••SSSSSSSSSSSSS•SSSSS•S•S•S•SSSS•SS•SSSSSSSSSSSSSSS•S•SS••SS•SSS••SSS••SS••S•S•SS•SSSSSS•SSSS•S•S•SSSSSSSSSSSSS•SSSS•SSSSSSSSSSSS••S•S•SS•S•S•SSSSSSSSS•SSSS•S••SSSSSSSSS•SSSSSSSSS••SSSSS••SSSSSS•SSSSS•SSS•SSSSSS•S•S•SSSSSSSSSSS•SS•S•SS••SSSSSSS
+
+Ran 462 of 3362 Specs in 7799.884 seconds
+SUCCESS! -- 462 Passed | 0 Failed | 0 Pending | 2900 Skipped
+PASS
+
+Ginkgo ran 1 suite in 2h10m0.482029586s
+Test Suite Passed
+I1130 06:12:34.121534      36 local.go:45] ⚙️ /home/prow/go/src/k8s.io/kops/_rundir/3a1098d5-be1b-48c4-ba7b-ab49af6c96f3/kops get cluster e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io -ojson
+I1130 06:12:39.516279      36 dumplogs.go:59] /home/prow/go/src/k8s.io/kops/_rundir/3a1098d5-be1b-48c4-ba7b-ab49af6c96f3/kops toolbox dump --name e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io --dir /logs/artifacts --private-key /tmp/kops/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io/id_ed25519 --ssh-user ubuntu
+I1130 06:12:39.516304      36 local.go:45] ⚙️ /home/prow/go/src/k8s.io/kops/_rundir/3a1098d5-be1b-48c4-ba7b-ab49af6c96f3/kops toolbox dump --name e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io --dir /logs/artifacts --private-key /tmp/kops/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io/id_ed25519 --ssh-user ubuntu
+I1130 06:13:02.189445    1455 toolbox_dump.go:220] will SSH using username "ubuntu"
+I1130 06:13:02.189499    1455 toolbox_dump.go:221] ssh auth methods [0x1792720]
+I1130 06:13:02.189540    1455 dumper.go:268] starting to dump 1 control plane nodes fetched through the Kubernetes APIs
+I1130 06:13:02.189546    1455 dumper.go:398] Dumping node i-061defb442b492100
+I1130 06:13:11.334224    1455 dumper.go:398] Dumping node i-00253164e2a800525
+I1130 06:13:20.998150    1455 dumper.go:398] Dumping node i-04208e6de63c07465
+I1130 06:13:30.918264    1455 dumper.go:398] Dumping node i-06e8c2c8008ee15a2
+I1130 06:13:39.986188    1455 dumper.go:398] Dumping node i-0e302e5d702729dbb
+I1130 06:13:49.452176    1455 resourcedumper.go:97] Dumping k8s resources
+I1130 06:13:50.218206    1455 warnings.go:107] "Warning: v1 Endpoints is deprecated in v1.33+; use discovery.k8s.io/v1 EndpointSlice"
+I1130 06:13:50.218245    1455 warnings.go:107] "Warning: v1 Endpoints is deprecated in v1.33+; use discovery.k8s.io/v1 EndpointSlice"
+I1130 06:13:50.218708    1455 warnings.go:107] "Warning: v1 Endpoints is deprecated in v1.33+; use discovery.k8s.io/v1 EndpointSlice"
+I1130 06:13:50.219065    1455 warnings.go:107] "Warning: v1 Endpoints is deprecated in v1.33+; use discovery.k8s.io/v1 EndpointSlice"
+I1130 06:13:51.686583    1455 podlogs.go:61] Dumping k8s pod logs
+I1130 06:13:53.715227      36 dumplogs.go:94] /home/prow/go/src/k8s.io/kops/_rundir/3a1098d5-be1b-48c4-ba7b-ab49af6c96f3/kops get cluster --name e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io -o yaml
+I1130 06:13:53.715248      36 local.go:45] ⚙️ /home/prow/go/src/k8s.io/kops/_rundir/3a1098d5-be1b-48c4-ba7b-ab49af6c96f3/kops get cluster --name e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io -o yaml
+I1130 06:13:59.113837      36 dumplogs.go:94] /home/prow/go/src/k8s.io/kops/_rundir/3a1098d5-be1b-48c4-ba7b-ab49af6c96f3/kops get instancegroups --name e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io -o yaml
+I1130 06:13:59.113856      36 local.go:45] ⚙️ /home/prow/go/src/k8s.io/kops/_rundir/3a1098d5-be1b-48c4-ba7b-ab49af6c96f3/kops get instancegroups --name e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io -o yaml
+I1130 06:14:04.814865      36 down.go:87] /home/prow/go/src/k8s.io/kops/_rundir/3a1098d5-be1b-48c4-ba7b-ab49af6c96f3/kops delete cluster --name e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io --yes --interval=60s --wait=60m
+I1130 06:14:04.814894      36 local.go:45] ⚙️ /home/prow/go/src/k8s.io/kops/_rundir/3a1098d5-be1b-48c4-ba7b-ab49af6c96f3/kops delete cluster --name e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io --yes --interval=60s --wait=60m
+I1130 06:14:10.590575    1475 delete_cluster.go:143] Looking for cloud resources to delete
+TYPE			NAME																					ID
+autoscaling-config	control-plane-eu-west-1c.masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io										lt-096402f7e76a5d4f3
+autoscaling-config	nodes-eu-west-1c.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io												lt-00a55a86d24973f00
+autoscaling-group	control-plane-eu-west-1c.masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io										control-plane-eu-west-1c.masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+autoscaling-group	nodes-eu-west-1c.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io												nodes-eu-west-1c.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+dhcp-options		e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io															dopt-03ab54be4be376d1b
+eventbridge-rule	e2e-e2e-kops-aws-conformance-1-37-d60ft6-ASGLifecycle															e2e-e2e-kops-aws-conformance-1-37-d60ft6-ASGLifecycle
+eventbridge-rule	e2e-e2e-kops-aws-conformance-1-37-d60ft6-InstanceScheduledChange													e2e-e2e-kops-aws-conformance-1-37-d60ft6-InstanceScheduledChange
+eventbridge-rule	e2e-e2e-kops-aws-conformance-1-37-d60ft6-InstanceStateChange														e2e-e2e-kops-aws-conformance-1-37-d60ft6-InstanceStateChange
+eventbridge-rule	e2e-e2e-kops-aws-conformance-1-37-d60ft6-SpotInterruption														e2e-e2e-kops-aws-conformance-1-37-d60ft6-SpotInterruption
+iam-instance-profile	masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io														masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+iam-instance-profile	nodes.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io														nodes.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+iam-role		aws-cloud-controller-manager.kube-system.sa.e2e-e2e-kops--e5mv3k													aws-cloud-controller-manager.kube-system.sa.e2e-e2e-kops--e5mv3k
+iam-role		aws-node-termination-handler.kube-system.sa.e2e-e2e-kops--nkl27m													aws-node-termination-handler.kube-system.sa.e2e-e2e-kops--nkl27m
+iam-role		ebs-csi-controller-sa.kube-system.sa.e2e-e2e-kops-aws-con-j2gbp9													ebs-csi-controller-sa.kube-system.sa.e2e-e2e-kops-aws-con-j2gbp9
+iam-role		masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io														masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+iam-role		nodes.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io														nodes.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+instance		control-plane-eu-west-1c.masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io										i-061defb442b492100
+instance		nodes-eu-west-1c.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io												i-00253164e2a800525
+instance		nodes-eu-west-1c.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io												i-04208e6de63c07465
+instance		nodes-eu-west-1c.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io												i-06e8c2c8008ee15a2
+instance		nodes-eu-west-1c.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io												i-0e302e5d702729dbb
+internet-gateway	e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io															igw-0233f4012d5e93a9b
+keypair			kubernetes.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io-d1:52:bc:a6:f4:b3:f1:bd:29:30:73:1b:da:c5:fc:fc							key-00d09331b302c42e5
+load-balancer		api-e2e-e2e-kops-aws-conf-32s994																	arn:aws:elasticloadbalancing:eu-west-1:808842816990:loadbalancer/net/api-e2e-e2e-kops-aws-conf-32s994/4b7e956999fc765b
+oidc-provider		arn:aws:iam::808842816990:oidc-provider/k8s-infra-kops-discovery-2127249516204658688.s3.eu-west-1.amazonaws.com/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io	arn:aws:iam::808842816990:oidc-provider/k8s-infra-kops-discovery-2127249516204658688.s3.eu-west-1.amazonaws.com/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+route-table		e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io															rtb-0eb8779474cf885ff
+security-group		api-elb.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io														sg-0a2af0e069968eb70
+security-group		masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io														sg-06f24acafaa283415
+security-group		nodes.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io														sg-02c5418ba40c3a8ae
+sqs			https://sqs.eu-west-1.amazonaws.com/808842816990/e2e-e2e-kops-aws-conformance-1-37-tests-kops-aws-k8s-io-nth								https://sqs.eu-west-1.amazonaws.com/808842816990/e2e-e2e-kops-aws-conformance-1-37-tests-kops-aws-k8s-io-nth
+subnet			eu-west-1c.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io													subnet-024935e91ab5b207d
+target-group		kops-controller-e2e-e2e-k-lktdi5																	arn:aws:elasticloadbalancing:eu-west-1:808842816990:targetgroup/kops-controller-e2e-e2e-k-lktdi5/e0f0364c934837e7
+target-group		tcp-e2e-e2e-kops-aws-conf-thbjc5																	arn:aws:elasticloadbalancing:eu-west-1:808842816990:targetgroup/tcp-e2e-e2e-kops-aws-conf-thbjc5/153b1773689aa307
+volume			c.etcd-events.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io													vol-0b74a39937ba6464c
+volume			c.etcd-main.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io													vol-0191c8d650f8c738e
+vpc			e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io															vpc-038cdf084c05db942
+
+I1130 06:14:24.249934    1475 aws.go:339] Terminating 5 EC2 instances
+sqs:https://sqs.eu-west-1.amazonaws.com/808842816990/e2e-e2e-kops-aws-conformance-1-37-tests-kops-aws-k8s-io-nth	ok
+target-group:arn:aws:elasticloadbalancing:eu-west-1:808842816990:targetgroup/kops-controller-e2e-e2e-k-lktdi5/e0f0364c934837e7	still has dependencies, will retry
+oidc-provider:arn:aws:iam::808842816990:oidc-provider/k8s-infra-kops-discovery-2127249516204658688.s3.eu-west-1.amazonaws.com/e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io	ok
+iam-instance-profile:masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io	ok
+iam-instance-profile:nodes.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io	ok
+iam-role:ebs-csi-controller-sa.kube-system.sa.e2e-e2e-kops-aws-con-j2gbp9	ok
+target-group:arn:aws:elasticloadbalancing:eu-west-1:808842816990:targetgroup/tcp-e2e-e2e-kops-aws-conf-thbjc5/153b1773689aa307	still has dependencies, will retry
+iam-role:aws-cloud-controller-manager.kube-system.sa.e2e-e2e-kops--e5mv3k	ok
+iam-role:aws-node-termination-handler.kube-system.sa.e2e-e2e-kops--nkl27m	ok
+load-balancer:arn:aws:elasticloadbalancing:eu-west-1:808842816990:loadbalancer/net/api-e2e-e2e-kops-aws-conf-32s994/4b7e956999fc765b	ok
+keypair:key-00d09331b302c42e5	ok
+autoscaling-group:control-plane-eu-west-1c.masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io	ok
+eventbridge-rule:e2e-e2e-kops-aws-conformance-1-37-d60ft6-ASGLifecycle	ok
+eventbridge-rule:e2e-e2e-kops-aws-conformance-1-37-d60ft6-SpotInterruption	ok
+autoscaling-group:nodes-eu-west-1c.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io	ok
+autoscaling-config:lt-00a55a86d24973f00	ok
+autoscaling-config:lt-096402f7e76a5d4f3	ok
+eventbridge-rule:e2e-e2e-kops-aws-conformance-1-37-d60ft6-InstanceScheduledChange	ok
+internet-gateway:igw-0233f4012d5e93a9b	still has dependencies, will retry
+eventbridge-rule:e2e-e2e-kops-aws-conformance-1-37-d60ft6-InstanceStateChange	ok
+instance:i-06e8c2c8008ee15a2	ok
+volume:vol-0b74a39937ba6464c	still has dependencies, will retry
+volume:vol-0191c8d650f8c738e	still has dependencies, will retry
+iam-role:nodes.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io	ok
+iam-role:masters.e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io	ok
+subnet:subnet-024935e91ab5b207d	still has dependencies, will retry
+security-group:sg-02c5418ba40c3a8ae	still has dependencies, will retry
+security-group:sg-0a2af0e069968eb70	still has dependencies, will retry
+security-group:sg-06f24acafaa283415	still has dependencies, will retry
+Not all resources deleted; waiting before reattempting deletion
+	subnet:subnet-024935e91ab5b207d
+	target-group:arn:aws:elasticloadbalancing:eu-west-1:808842816990:targetgroup/tcp-e2e-e2e-kops-aws-conf-thbjc5/153b1773689aa307
+	vpc:vpc-038cdf084c05db942
+	security-group:sg-02c5418ba40c3a8ae
+	security-group:sg-06f24acafaa283415
+	route-table:rtb-0eb8779474cf885ff
+	volume:vol-0191c8d650f8c738e
+	internet-gateway:igw-0233f4012d5e93a9b
+	target-group:arn:aws:elasticloadbalancing:eu-west-1:808842816990:targetgroup/kops-controller-e2e-e2e-k-lktdi5/e0f0364c934837e7
+	security-group:sg-0a2af0e069968eb70
+	dhcp-options:dopt-03ab54be4be376d1b
+	volume:vol-0b74a39937ba6464c
+target-group:arn:aws:elasticloadbalancing:eu-west-1:808842816990:targetgroup/tcp-e2e-e2e-kops-aws-conf-thbjc5/153b1773689aa307	ok
+target-group:arn:aws:elasticloadbalancing:eu-west-1:808842816990:targetgroup/kops-controller-e2e-e2e-k-lktdi5/e0f0364c934837e7	ok
+volume:vol-0b74a39937ba6464c	ok
+volume:vol-0191c8d650f8c738e	ok
+subnet:subnet-024935e91ab5b207d	ok
+internet-gateway:igw-0233f4012d5e93a9b	ok
+security-group:sg-02c5418ba40c3a8ae	ok
+security-group:sg-0a2af0e069968eb70	ok
+security-group:sg-06f24acafaa283415	ok
+route-table:rtb-0eb8779474cf885ff	ok
+vpc:vpc-038cdf084c05db942	ok
+dhcp-options:dopt-03ab54be4be376d1b	ok
+Deleted kubectl config for e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io
+
+Deleted cluster: "e2e-e2e-kops-aws-conformance-1-37.tests-kops-aws.k8s.io"
+I1130 06:15:35.290079      36 s3.go:202] Bucket k8s-infra-kops-state-2127249516204658688 deleted
+I1130 06:15:36.101400      36 s3.go:202] Bucket k8s-infra-kops-discovery-2127249516204658688 deleted
+I1130 06:15:36.126773      36 s3.go:264] Could not determine region for bucket k8s-infra-kops-staging-2127249516204658688: getting bucket location for k8s-infra-kops-staging-2127249516204658688: operation error S3: GetBucketLocation, https response error StatusCode: 404, RequestID: BDVXGJRRCVYVRR08, HostID: KjlUtoLz0wSa0N/rzgA6Mon+f1W3NvQBWTRqRUopPF7ZbFyUGOI5U0FxkDdW45iMvHX7+pQ/AeB8vdWYRtdZ1RGBKdH2/HFw, api error NoSuchBucket: The specified bucket does not exist
+I1130 06:15:36.394996      36 s3.go:223] Bucket k8s-infra-kops-staging-2127249516204658688 does not exist.
++ EXIT_VALUE=0
++ set +o xtrace
