@@ -1,0 +1,10 @@
+vendor: Gubanov Aleksei
+name: krab
+version: v0.2.10
+website_url: https://github.com/telotonet/krabkube
+repo_url: https://github.com/telotonet/krabkube
+documentation_url: https://github.com/telotonet/krabkube/blob/main/docs/AGENT.md
+product_logo_url: https://raw.githubusercontent.com/telotonet/krabkube/main/docs/assets/krab-logo.svg
+type: distribution
+description: "krab is a lightweight Kubernetes distribution whose worker nodes run the krab agent, a single static binary that replaces kubelet, kube-proxy, the CNI agent and the container runtime, on top of an upstream kubeadm control plane."
+contact_email_address: gubanov.developer@gmail.com
