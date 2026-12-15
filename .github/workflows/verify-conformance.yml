@@ -25,10 +25,9 @@ jobs:
           GH_PAT: ${{ secrets.GH_PAT }}
         run: |
           mkdir -p ./tmp/
-          printf '%s' "$GH_PAT" > /tmp/github-token
+          printf '%s' "$GH_PAT" > ./tmp/github-token
       - name: verify-conformance
         env:
-          GH_APP_ID: ${{ secrets.GH_APP_ID }}
           REPO: ${{ github.repository }}
         run: |
           set -x
@@ -38,9 +37,10 @@ jobs:
             "${{ env.IMAGE }}" \
               --github-endpoint=https://api.github.com \
               --dry-run=false \
-              --github-token-path="/tmp/github-token" \
+              --github-token-path="$PWD/tmp/github-token" \
+              --hmac-secret-file="" \
               --repo="$REPO"
       - name: cleanup
         if: ${{ always() }}
         run: |
-          rm -rf /tmp/github-token
+          rm -rf ./tmp/
