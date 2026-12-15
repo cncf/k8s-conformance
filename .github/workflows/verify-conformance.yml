@@ -22,13 +22,10 @@ jobs:
     steps:
       - name: write-config
         env:
-          GH_APP_PRIVATE_KEY: ${{ secrets.GH_APP_PRIVATE_KEY }}
-          GH_APP_ID: ${{ secrets.GH_APP_ID }}
-          GH_APP_HMAC: ${{ secrets.GH_APP_HMAC }}
+          GH_PAT: ${{ secrets.GH_PAT }}
         run: |
           mkdir -p ./tmp/
-          printf '%s' "$GH_APP_PRIVATE_KEY" | base64 -d > ./tmp/github-app-private-key
-          printf '%s\n' "$GH_APP_HMAC" > ./tmp/hmac
+          printf '%s' "$GH_PAT" | base64 -d > /tmp/github-token
       - name: verify-conformance
         env:
           GH_APP_ID: ${{ secrets.GH_APP_ID }}
@@ -41,11 +38,9 @@ jobs:
             "${{ env.IMAGE }}" \
               --github-endpoint=https://api.github.com \
               --dry-run=false \
-              --github-app-id="${{ env.GH_APP_ID }}" \
-              --github-app-private-key-path="$PWD/tmp/github-app-private-key" \
-              --hmac-secret-file=$PWD/tmp/hmac \
+              --github-token-path="/tmp/github-token" \
               --repo="$REPO"
       - name: cleanup
         if: ${{ always() }}
         run: |
-          rm -rf ./tmp/
+          rm -rf /tmp/github-token
