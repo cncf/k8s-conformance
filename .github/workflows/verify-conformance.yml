@@ -25,7 +25,7 @@ jobs:
           GH_PAT: ${{ secrets.GH_PAT }}
         run: |
           mkdir -p ./tmp/
-          printf '%s' "$GH_PAT" | base64 -d > /tmp/github-token
+          printf '%s' "$GH_PAT" > /tmp/github-token
       - name: verify-conformance
         env:
           GH_APP_ID: ${{ secrets.GH_APP_ID }}
