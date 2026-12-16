@@ -17,7 +17,7 @@ jobs:
   verify-conformance:
     if: ${{ github.repository == 'cncf/k8s-conformance' }}
     env:
-      IMAGE: gcr.io/k8s-staging-apisnoop/verify-conformance@sha256:97317aeb69f1b52ed82b6890ad42f0f0501c361b87a18bb01557004d7306f5c5
+      IMAGE: gcr.io/k8s-staging-apisnoop/verify-conformance@sha256:8d2897754191864775b447c278393e7244fb88f38732278a900ed292fb3ecffb
     runs-on: ubuntu-latest
     steps:
       - name: write-config
