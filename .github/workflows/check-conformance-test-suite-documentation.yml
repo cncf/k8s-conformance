@@ -15,11 +15,18 @@ jobs:
     steps:
       # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
       - uses: actions/checkout@v3
+      - name: Mint GitHub App token
+        id: pr_bot_token
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          app-id: ${{ vars.PR_BOT_APP_ID }}
+          private-key: ${{ secrets.PR_BOT_PRIVATE_KEY }}
       - name: configure system
+        env:
+          GH_TOKEN: ${{ steps.pr_bot_token.outputs.token }}
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email 'github-actions[bot]@users.noreply.github.com'
-          gh auth login --with-token < <(echo ${{ secrets.GITHUB_TOKEN }})
           gh auth status
 
       - name: run docs/check-conformance-test-suite-docs
@@ -28,6 +35,8 @@ jobs:
           ./check-conformance-test-suite-docs.sh
 
       - name: commit and push if there are changes
+        env:
+          GH_TOKEN: ${{ steps.pr_bot_token.outputs.token }}
         run: |
           if { git ls-files --others --exclude-standard ; git diff-index --name-only --diff-filter=d HEAD ; } | grep --regexp='[.]md$'; then
               echo changes detected
