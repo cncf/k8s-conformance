@@ -1,0 +1,473 @@
+  I1217 12:28:32.407822      23 e2e.go:109] Starting e2e run "f6593bb4-db3a-455f-a37d-c9314ef0b573" on Ginkgo node 1
+Running Suite: Kubernetes e2e suite - /usr/local/bin
+====================================================
+Random Seed: 1797510511 - will randomize all specs
+
+Will run 467 of 3303 specs
+  ------------------------------
+  You've requested a progress report:
+    In [SynchronizedBeforeSuite] (Node Runtime: 3m19.601s)
+      k8s.io/kubernetes/test/e2e/e2e.go:69
+
+    Begin Captured GinkgoWriter Output >>
+      ...
+      I1217 12:30:02.902950      23 wait.go:292] ==== node wait: 2 out of 3 nodes are ready, max notReady allowed 0.  Need 1 more before starting.
+      I1217 12:30:32.901666      23 wait.go:278] Unschedulable nodes= 1, maximum value for starting tests= 0
+      I1217 12:30:32.901840      23 wait.go:280] 	-> Node lixd-kc-1 [[[ Ready=true, Network(available)=true, Taints=[{node-role.kubernetes.io/master  NoSchedule <nil>} {node-role.kubernetes.io/control-plane  NoSchedule <nil>}], NonblockingTaints=node-role.kubernetes.io/control-plane ]]]
+      I1217 12:30:32.901864      23 wait.go:292] ==== node wait: 2 out of 3 nodes are ready, max notReady allowed 0.  Need 1 more before starting.
+      I1217 12:31:02.902303      23 wait.go:278] Unschedulable nodes= 1, maximum value for starting tests= 0
+      I1217 12:31:02.902419      23 wait.go:280] 	-> Node lixd-kc-1 [[[ Ready=true, Network(available)=true, Taints=[{node-role.kubernetes.io/master  NoSchedule <nil>} {node-role.kubernetes.io/control-plane  NoSchedule <nil>}], NonblockingTaints=node-role.kubernetes.io/control-plane ]]]
+      I1217 12:31:02.902447      23 wait.go:292] ==== node wait: 2 out of 3 nodes are ready, max notReady allowed 0.  Need 1 more before starting.
+      I1217 12:31:32.902799      23 wait.go:278] Unschedulable nodes= 1, maximum value for starting tests= 0
+      I1217 12:31:32.902937      23 wait.go:280] 	-> Node lixd-kc-1 [[[ Ready=true, Network(available)=true, Taints=[{node-role.kubernetes.io/master  NoSchedule <nil>} {node-role.kubernetes.io/control-plane  NoSchedule <nil>}], NonblockingTaints=node-role.kubernetes.io/control-plane ]]]
+      I1217 12:31:32.902964      23 wait.go:292] ==== node wait: 2 out of 3 nodes are ready, max notReady allowed 0.  Need 1 more before starting.
+    << End Captured GinkgoWriter Output
+
+    Spec Goroutine
+    goroutine 3443 [select]
+      k8s.io/apimachinery/pkg/util/wait.loopConditionUntilContext({0x72fdaa8, 0x2149acdafd50}, {0x72f3b70, 0x2149ad088d20}, 0x1, 0x0, 0x2149abcee660)
+        k8s.io/apimachinery/pkg/util/wait/loop.go:66
+      k8s.io/apimachinery/pkg/util/wait.PollUntilContextTimeout({0x72fdf08?, 0x2149aba00540?}, 0x6fc23ac00, 0x2149ad11e5a0?, 0x1, 0x2149abcee660)
+        k8s.io/apimachinery/pkg/util/wait/poll.go:48
+    > k8s.io/kubernetes/test/e2e/framework/node.WaitForAllNodesSchedulable({0x72fdf08, 0x2149aba00540}, {0x732b310, 0x2149ad11e5a0}, 0x1a3185c5000)
+        k8s.io/kubernetes/test/e2e/framework/node/helper.go:54
+    > k8s.io/kubernetes/test/e2e.setupSuite({0x72fdf08, 0x2149aba00540})
+        k8s.io/kubernetes/test/e2e/e2e.go:211
+    > k8s.io/kubernetes/test/e2e.init.func1({0x72fdf08, 0x2149aba00540})
+        k8s.io/kubernetes/test/e2e/e2e.go:73
+      reflect.Value.call({0x6af18a8?, 0x732b838?, 0x13?}, {0x371fed8, 0x4}, {0x2149ad173e58, 0x1, 0x1?})
+        reflect/value.go:586
+      reflect.Value.Call({0x6af18a8?, 0x732b838?, 0x0?}, {0x2149aa822e58?, 0x2149aa822e98?, 0x46e2b7?})
+        reflect/value.go:369
+      github.com/onsi/ginkgo/v2/internal.extractSynchronizedBeforeSuiteProc1Body.func1({0x7306f80?, 0x2149aba00540?})
+        github.com/onsi/ginkgo/v2@v2.33.0/internal/node.go:606
+      github.com/onsi/ginkgo/v2/internal.(*Suite).runSuiteNode.func1({0x7306f80?, 0x2149aba00540?})
+        github.com/onsi/ginkgo/v2@v2.33.0/internal/suite.go:677
+      github.com/onsi/ginkgo/v2/internal.(*Suite).runNode.func3()
+        github.com/onsi/ginkgo/v2@v2.33.0/internal/suite.go:946
+      github.com/onsi/ginkgo/v2/internal.(*Suite).runNode in goroutine 717
+        github.com/onsi/ginkgo/v2@v2.33.0/internal/suite.go:911
+
+    Goroutines of Interest
+    goroutine 1 [chan receive, 3 minutes]
+      testing.(*T).Run(0x2149aad8bd48, {0x3725846?, 0x2149ad2c15f8?}, 0x732b6e0)
+        testing/testing.go:2268
+      testing.runTests.func1(0x2149aad8bd48)
+        testing/testing.go:2744
+      testing.tRunner(0x2149aad8bd48, 0x2149ad2c1720)
+        testing/testing.go:2195
+      testing.runTests({0x3747956, 0x11}, {0x3771409, 0x1a}, 0x2149ac3145d0, {0x7569ea8, 0x1, 0x1}, {0x0, 0x0, ...})
+        testing/testing.go:2742
+      testing.(*M).Run(0x2149aae93a40)
+        testing/testing.go:2602
+    > k8s.io/kubernetes/test/e2e.TestMain(0x2149aae93a40)
+        k8s.io/kubernetes/test/e2e/e2e_test.go:143
+      main.main()
+        _testmain.go:48
+  ------------------------------
+SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS•SS•SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS
+  ------------------------------
+  You've requested a progress report:
+    [sig-api-machinery] Servers with support for API chunking should support continue listing from the last key if the original version has been compacted away, though the list is inconsistent [Conformance] [Slow] (Spec Runtime: 1m13.36s)
+      k8s.io/kubernetes/test/e2e/apimachinery/chunking.go:144
+      In [It] (Node Runtime: 55.712s)
+        k8s.io/kubernetes/test/e2e/apimachinery/chunking.go:144
+        At [By Step] retrieving the second page until the token expires (Step Runtime: 55.665s)
+          k8s.io/kubernetes/test/e2e/apimachinery/chunking.go:165
+
+        Begin Captured GinkgoWriter Output >>
+          I1217 12:34:01.443372      23 util.go:414] >>> kubeConfig: /tmp/kubeconfig-710333720
+          I1217 12:34:19.138603      23 chunking.go:163] Retrieved 40/40 results with rv 2816 and continue eyJ2IjoibWV0YS5rOHMuaW8vdjEiLCJydiI6MjgxNiwic3RhcnQiOiJ0ZW1wbGF0ZS0wMDM5XHUwMDAwIn0
+          I1217 12:34:39.145144      23 chunking.go:171] Token eyJ2IjoibWV0YS5rOHMuaW8vdjEiLCJydiI6MjgxNiwic3RhcnQiOiJ0ZW1wbGF0ZS0wMDM5XHUwMDAwIn0 has not expired yet
+          I1217 12:34:59.146803      23 chunking.go:171] Token eyJ2IjoibWV0YS5rOHMuaW8vdjEiLCJydiI6MjgxNiwic3RhcnQiOiJ0ZW1wbGF0ZS0wMDM5XHUwMDAwIn0 has not expired yet
+        << End Captured GinkgoWriter Output
+
+        Spec Goroutine
+        goroutine 4188 [select]
+          k8s.io/apimachinery/pkg/util/wait.waitForWithContext({0x72fd958, 0x7619de0}, 0x2149ac017b28, 0x2149ac017b78)
+            k8s.io/apimachinery/pkg/util/wait/wait.go:210
+          k8s.io/apimachinery/pkg/util/wait.poll({0x72fd958, 0x7619de0}, 0x0?, 0x2149ac017b28, 0x2149ac017b78)
+            k8s.io/apimachinery/pkg/util/wait/poll.go:260
+          k8s.io/apimachinery/pkg/util/wait.PollWithContext({0x72fd958?, 0x7619de0?}, 0x0?, 0x32?, 0x0?)
+            k8s.io/apimachinery/pkg/util/wait/poll.go:85
+          k8s.io/apimachinery/pkg/util/wait.Poll(0x37fee8f?, 0x53?, 0x0?)
+            k8s.io/apimachinery/pkg/util/wait/poll.go:66
+        > k8s.io/kubernetes/test/e2e/apimachinery.init.func5.3({0x72fdf08, 0x2149abd0b320})
+            k8s.io/kubernetes/test/e2e/apimachinery/chunking.go:168
+          github.com/onsi/ginkgo/v2/internal.extractBodyFunction.func2({0x7306f80?, 0x2149abd0b320?})
+            github.com/onsi/ginkgo/v2@v2.33.0/internal/node.go:578
+          github.com/onsi/ginkgo/v2/internal.(*Suite).runNode.func3()
+            github.com/onsi/ginkgo/v2@v2.33.0/internal/suite.go:946
+          github.com/onsi/ginkgo/v2/internal.(*Suite).runNode in goroutine 717
+            github.com/onsi/ginkgo/v2@v2.33.0/internal/suite.go:911
+  ------------------------------
+•SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS•SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS
+  ------------------------------
+  You've requested a progress report:
+    [sig-node] Variable Expansion should verify that a failing subpath expansion can be modified during the lifecycle of a container [Conformance] [Slow] (Spec Runtime: 1m17.067s)
+      k8s.io/kubernetes/test/e2e/common/node/expansion.go:228
+      In [It] (Node Runtime: 1m16.912s)
+        k8s.io/kubernetes/test/e2e/common/node/expansion.go:228
+        At [By Step] creating the pod with failed condition (Step Runtime: 1m16.912s)
+          k8s.io/kubernetes/test/e2e/common/node/expansion.go:267
+
+        Begin Captured GinkgoWriter Output >>
+          I1217 12:46:59.426177      23 util.go:414] >>> kubeConfig: /tmp/kubeconfig-710333720
+        << End Captured GinkgoWriter Output
+
+        Spec Goroutine
+        goroutine 4426 [select]
+          github.com/onsi/gomega/internal.(*AsyncAssertion).match(0x2149aaa50380, {0x72f3e40, 0x2149ac29c1e0}, 0x1, {0x0, 0x0, 0x0})
+            github.com/onsi/gomega@v1.44.0/internal/async_assertion.go:558
+          github.com/onsi/gomega/internal.(*AsyncAssertion).Should(0x2149aaa50380, {0x72f3e40, 0x2149ac29c1e0}, {0x0, 0x0, 0x0})
+            github.com/onsi/gomega@v1.44.0/internal/async_assertion.go:145
+        > k8s.io/kubernetes/test/e2e/common/node.init.func13.7({0x72fdf08, 0x2149abac3380})
+            k8s.io/kubernetes/test/e2e/common/node/expansion.go:272
+          github.com/onsi/ginkgo/v2/internal.extractBodyFunction.func2({0x7306f80?, 0x2149abac3380?})
+            github.com/onsi/ginkgo/v2@v2.33.0/internal/node.go:578
+          github.com/onsi/ginkgo/v2/internal.(*Suite).runNode.func3()
+            github.com/onsi/ginkgo/v2@v2.33.0/internal/suite.go:946
+          github.com/onsi/ginkgo/v2/internal.(*Suite).runNode in goroutine 717
+            github.com/onsi/ginkgo/v2@v2.33.0/internal/suite.go:911
+
+        Begin Additional Progress Reports >>
+          There is no failure as the matcher passed to Consistently has not yet failed
+        << End Additional Progress Reports
+  ------------------------------
+•SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS•SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS•SSS•SS•SSSSSSSSSSSSSS•S•S•SSSSSSSSSS••SSS••S•S•SSS•SSSSSSSSSSSS•S•SSSSSSSSSS•S•S••SS•SS•S••S•SSSSSSS
+  ------------------------------
+  You've requested a progress report:
+    [sig-node] Pods Extended (pod generation) Pod Generation issue 500 podspec updates and verify generation and observedGeneration eventually converge [MinimumKubeletVersion:1.34] [Conformance] (Spec Runtime: 2m56.193s)
+      k8s.io/kubernetes/test/e2e/node/pods.go:584
+      In [It] (Node Runtime: 2m56.009s)
+        k8s.io/kubernetes/test/e2e/node/pods.go:584
+        At [By Step] submitting the pod to kubernetes (Step Runtime: 2m56.009s)
+          k8s.io/kubernetes/test/e2e/node/pods.go:594
+
+        Begin Captured GinkgoWriter Output >>
+          ...
+          I1217 12:57:34.507355      23 pod_client.go:188] Successfully updated pod "pod-generation-5bab0eb3-e755-4ef0-af7c-05d47b0362fa"
+          I1217 12:57:35.027055      23 pod_client.go:188] Successfully updated pod "pod-generation-5bab0eb3-e755-4ef0-af7c-05d47b0362fa"
+          I1217 12:57:35.541270      23 pod_client.go:188] Successfully updated pod "pod-generation-5bab0eb3-e755-4ef0-af7c-05d47b0362fa"
+          I1217 12:57:36.064003      23 pod_client.go:192] Conflicting update to pod "pod-generation-5bab0eb3-e755-4ef0-af7c-05d47b0362fa", re-get and re-update: Operation cannot be fulfilled on pods "pod-generation-5bab0eb3-e755-4ef0-af7c-05d47b0362fa": the object has been modified; please apply your changes to the latest version and try again
+          I1217 12:57:36.556521      23 pod_client.go:188] Successfully updated pod "pod-generation-5bab0eb3-e755-4ef0-af7c-05d47b0362fa"
+          I1217 12:57:37.069166      23 pod_client.go:188] Successfully updated pod "pod-generation-5bab0eb3-e755-4ef0-af7c-05d47b0362fa"
+          I1217 12:57:37.585630      23 pod_client.go:188] Successfully updated pod "pod-generation-5bab0eb3-e755-4ef0-af7c-05d47b0362fa"
+          I1217 12:57:38.098221      23 pod_client.go:188] Successfully updated pod "pod-generation-5bab0eb3-e755-4ef0-af7c-05d47b0362fa"
+          I1217 12:57:38.616364      23 pod_client.go:188] Successfully updated pod "pod-generation-5bab0eb3-e755-4ef0-af7c-05d47b0362fa"
+          I1217 12:57:39.128894      23 pod_client.go:188] Successfully updated pod "pod-generation-5bab0eb3-e755-4ef0-af7c-05d47b0362fa"
+        << End Captured GinkgoWriter Output
+
+        Spec Goroutine
+        goroutine 6569 [select]
+          k8s.io/apimachinery/pkg/util/wait.loopConditionUntilContext({0x72fdaa8, 0x2149ac6ff180}, {0x72f3b70, 0x2149ac11e0c0}, 0x0, 0x0, 0x2149aea4bd38)
+            k8s.io/apimachinery/pkg/util/wait/loop.go:66
+          k8s.io/apimachinery/pkg/util/wait.PollUntilContextTimeout({0x72fdf08?, 0x2149ac6c8630?}, 0x1dcd6500, 0x0?, 0x0, 0x2149aea4bd38)
+            k8s.io/apimachinery/pkg/util/wait/poll.go:48
+          k8s.io/kubernetes/test/e2e/framework/pod.(*PodClient).Update(0x2149aea4be48?, {0x72fdf08?, 0x2149ac6c8630?}, {0x2149abb86540?, 0x0?}, 0x0?)
+            k8s.io/kubernetes/test/e2e/framework/pod/pod_client.go:180
+        > k8s.io/kubernetes/test/e2e/node.init.func26.1.4({0x72fdf08, 0x2149ac6c8630})
+            k8s.io/kubernetes/test/e2e/node/pods.go:602
+          github.com/onsi/ginkgo/v2/internal.extractBodyFunction.func2({0x7306f80?, 0x2149ac6c8630?})
+            github.com/onsi/ginkgo/v2@v2.33.0/internal/node.go:578
+          github.com/onsi/ginkgo/v2/internal.(*Suite).runNode.func3()
+            github.com/onsi/ginkgo/v2@v2.33.0/internal/suite.go:946
+          github.com/onsi/ginkgo/v2/internal.(*Suite).runNode in goroutine 717
+            github.com/onsi/ginkgo/v2@v2.33.0/internal/suite.go:911
+  ------------------------------
+•SSSSS•SSSSSSSSSSS•S•SSSSSSSSSSSSSSSSSS••SSS•SSSSSS•SSSSSSSSSS••S•SSS•SSSSSSSS•SSSSSS•SS••SSSSSS•SSSSSSSSS••SSSS•SSSSSSSS••SSSS•SSS•SSSSS••SSSSSS•SSSS•SSSSSSSS•S•SSS•SS••SSSSSSSSSS•SSS•SS•SSSSS••SSSSSS••S•S•S•SSSSSS•SSS•SS•SSSSSS•SSSSS•SSSSSSSS•••SSSSSSSSS••SSSSSSSSSSSS•S•SSSSS•SSSS•SSSSSSSSSSSSS•SSSSSS•••SS••••SSSSSSSSSS•SSSSSSS•S•••SSSSSSSSS•S•SSSSSSSSSSSSSSSSS•SSSSS•S•SSSSSSSSSSSSSSSSSSSS•SSS•SSSS•
+  ------------------------------
+  You've requested a progress report:
+    [sig-node] Probing container should *not* be restarted with a tcp:8080 liveness probe [Conformance] [NodeConformance] (Spec Runtime: 2m46.467s)
+      k8s.io/kubernetes/test/e2e/common/node/container_probe.go:185
+      In [It] (Node Runtime: 2m46.318s)
+        k8s.io/kubernetes/test/e2e/common/node/container_probe.go:185
+        At [By Step] checking the pod's current state and verifying that restartCount is present (Step Runtime: 2m44.294s)
+          k8s.io/kubernetes/test/e2e/common/node/container_probe.go:2102
+
+        Begin Captured GinkgoWriter Output >>
+          ...
+          I1217 13:15:11.942120      23 container_probe.go:2116] Get pod liveness-4147eb8b-d702-42b3-84bc-0da1293584ac in namespace container-probe-753
+          I1217 13:15:13.947939      23 container_probe.go:2116] Get pod liveness-4147eb8b-d702-42b3-84bc-0da1293584ac in namespace container-probe-753
+          I1217 13:15:15.954174      23 container_probe.go:2116] Get pod liveness-4147eb8b-d702-42b3-84bc-0da1293584ac in namespace container-probe-753
+          I1217 13:15:17.959943      23 container_probe.go:2116] Get pod liveness-4147eb8b-d702-42b3-84bc-0da1293584ac in namespace container-probe-753
+          I1217 13:15:19.966018      23 container_probe.go:2116] Get pod liveness-4147eb8b-d702-42b3-84bc-0da1293584ac in namespace container-probe-753
+          I1217 13:15:21.970124      23 container_probe.go:2116] Get pod liveness-4147eb8b-d702-42b3-84bc-0da1293584ac in namespace container-probe-753
+          I1217 13:15:23.975071      23 container_probe.go:2116] Get pod liveness-4147eb8b-d702-42b3-84bc-0da1293584ac in namespace container-probe-753
+          I1217 13:15:25.983574      23 container_probe.go:2116] Get pod liveness-4147eb8b-d702-42b3-84bc-0da1293584ac in namespace container-probe-753
+          I1217 13:15:27.991099      23 container_probe.go:2116] Get pod liveness-4147eb8b-d702-42b3-84bc-0da1293584ac in namespace container-probe-753
+          I1217 13:15:29.999487      23 container_probe.go:2116] Get pod liveness-4147eb8b-d702-42b3-84bc-0da1293584ac in namespace container-probe-753
+        << End Captured GinkgoWriter Output
+
+        Spec Goroutine
+        goroutine 15540 [sleep]
+          time.Sleep(0x77359400)
+            runtime/time.go:368
+        > k8s.io/kubernetes/test/e2e/common/node.runLivenessTest({0x72fdf08, 0x2149abf909c0}, 0x2149ab068a00, 0x2149abe17908, 0x0, 0x37e11d6000, {0x3748715, 0x11})
+            k8s.io/kubernetes/test/e2e/common/node/container_probe.go:2114
+        > k8s.io/kubernetes/test/e2e/common/node.RunLivenessTest({0x72fdf08, 0x2149abf909c0}, 0x2149ab068a00, 0x2149abe17908, 0x0, 0x37e11d6000)
+            k8s.io/kubernetes/test/e2e/common/node/container_probe.go:2067
+        > k8s.io/kubernetes/test/e2e/common/node.init.func2.7({0x72fdf08, 0x2149abf909c0})
+            k8s.io/kubernetes/test/e2e/common/node/container_probe.go:192
+          github.com/onsi/ginkgo/v2/internal.extractBodyFunction.func2({0x7306f80?, 0x2149abf909c0?})
+            github.com/onsi/ginkgo/v2@v2.33.0/internal/node.go:578
+          github.com/onsi/ginkgo/v2/internal.(*Suite).runNode.func3()
+            github.com/onsi/ginkgo/v2@v2.33.0/internal/suite.go:946
+          github.com/onsi/ginkgo/v2/internal.(*Suite).runNode in goroutine 717
+            github.com/onsi/ginkgo/v2@v2.33.0/internal/suite.go:911
+  ------------------------------
+••SS••SSSS•SSSSSSSSS•SSSSSSS•SSS•SSSSSSSSSSSSSSSSSS•SSSS•SSS•SSSSS••SSSSSSSSSSSSS•S•SSSS•SSSSSSSSSS•SSS•S•SSS•S••SSSSSS••S•SSSSS•SSSSS••SSS•SSSS•SSS•S••SSS•S•S•S•SSSSS•••SSSSSSSSSSSSS•S•S•SSSSS•SSSS••SSSSSSSSSSSSSSSSSS•S•SSSSSSSSSSSSSSSSSS••SSSSSSSSSSSSSSSSS••SSS•SSS••SSSS
+  ------------------------------
+  You've requested a progress report:
+    [sig-scheduling] SchedulerPredicates validates that there exists conflict between pods with same hostPort and protocol but one using 0.0.0.0 hostIP [Conformance] [Serial] (Spec Runtime: 3m17.526s)
+      k8s.io/kubernetes/test/e2e/scheduling/predicates.go:706
+      In [It] (Node Runtime: 3m17.253s)
+        k8s.io/kubernetes/test/e2e/scheduling/predicates.go:706
+        At [By Step] Trying to create another pod(pod5) with hostport 54322 but hostIP 172.16.131.230 on the node which pod4 resides and expect not scheduled (Step Runtime: 3m13.161s)
+          k8s.io/kubernetes/test/e2e/scheduling/predicates.go:725
+
+        Begin Captured GinkgoWriter Output >>
+          ...
+          I1217 13:29:30.416507      23 predicates.go:960] 	Container calico-typha ready: true, restart count 0
+          I1217 13:29:30.416519      23 predicates.go:958] kube-proxy-7t8mz from kube-system started at 2026-12-17 12:27:10 +0000 UTC (1 container statuses recorded)
+          I1217 13:29:30.416530      23 predicates.go:960] 	Container kube-proxy ready: true, restart count 0
+          I1217 13:29:30.416543      23 predicates.go:958] sonobuoy from sonobuoy started at 2026-12-17 12:28:29 +0000 UTC (1 container statuses recorded)
+          I1217 13:29:30.416552      23 predicates.go:960] 	Container kube-sonobuoy ready: true, restart count 0
+          I1217 13:29:30.416564      23 predicates.go:958] sonobuoy-e2e-job-65a84d1c8595434d from sonobuoy started at 2026-12-17 12:28:30 +0000 UTC (2 container statuses recorded)
+          I1217 13:29:30.416573      23 predicates.go:960] 	Container e2e ready: true, restart count 0
+          I1217 13:29:30.416583      23 predicates.go:960] 	Container sonobuoy-worker ready: true, restart count 0
+          I1217 13:29:30.416594      23 predicates.go:958] tigera-operator-7b49549d68-qz54w from tigera-operator started at 2026-12-17 12:27:39 +0000 UTC (1 container statuses recorded)
+          I1217 13:29:30.416604      23 predicates.go:960] 	Container tigera-operator ready: true, restart count 0
+        << End Captured GinkgoWriter Output
+
+        Spec Goroutine
+        goroutine 20605 [select]
+          github.com/onsi/gomega/internal.(*AsyncAssertion).match(0x2149adf108c0, {0x72f3db0, 0x2149ace995c0}, 0x1, {0x0, 0x0, 0x0})
+            github.com/onsi/gomega@v1.44.0/internal/async_assertion.go:558
+          github.com/onsi/gomega/internal.(*AsyncAssertion).Should(0x2149adf108c0, {0x72f3db0, 0x2149ace995c0}, {0x0, 0x0, 0x0})
+            github.com/onsi/gomega@v1.44.0/internal/async_assertion.go:145
+          k8s.io/kubernetes/test/e2e/framework.asyncAssertion.Should({{0x72fdf08, 0x2149adb8b6e0}, {0x2149ace995b0, 0x1, 0x1}, 0x45d964b800, 0x77359400, 0x0}, {0x72f3db0, 0x2149ace995c0})
+            k8s.io/kubernetes/test/e2e/framework/expect.go:235
+          k8s.io/kubernetes/test/e2e/framework/pod.WaitForPodCondition({0x72fdf08, 0x2149adb8b6e0}, {0x732b4f0?, 0x2149ad6aa168?}, {0x2149ae1906a0, 0xf}, {0x37203f0, 0x4}, {0x3732c59, 0xb}, ...)
+            k8s.io/kubernetes/test/e2e/framework/pod/wait.go:315
+          k8s.io/kubernetes/test/e2e/framework/pod.WaitForPodNotPending({0x72fdf08?, 0x2149adb8b6e0?}, {0x732b4f0?, 0x2149ad6aa168?}, {0x2149ae1906a0?, 0x0?}, {0x37203f0?, 0x0?})
+            k8s.io/kubernetes/test/e2e/framework/pod/wait.go:653
+        > k8s.io/kubernetes/test/e2e/scheduling.createHostPortPodOnNode({0x72fdf08, 0x2149adb8b6e0}, 0x2149ab069540, {0x37203f0, 0x4}, {0x2149ae1906a0, 0xf}, {0x2149adffbdc0, 0xe}, 0xd432, ...)
+            k8s.io/kubernetes/test/e2e/scheduling/predicates.go:1235
+        > k8s.io/kubernetes/test/e2e/scheduling.init.func4.13({0x72fdf08, 0x2149adb8b6e0})
+            k8s.io/kubernetes/test/e2e/scheduling/predicates.go:726
+          github.com/onsi/ginkgo/v2/internal.extractBodyFunction.func2({0x7306f80?, 0x2149adb8b6e0?})
+            github.com/onsi/ginkgo/v2@v2.33.0/internal/node.go:578
+          github.com/onsi/ginkgo/v2/internal.(*Suite).runNode.func3()
+            github.com/onsi/ginkgo/v2@v2.33.0/internal/suite.go:946
+          github.com/onsi/ginkgo/v2/internal.(*Suite).runNode in goroutine 717
+            github.com/onsi/ginkgo/v2@v2.33.0/internal/suite.go:911
+
+        Begin Additional Progress Reports >>
+          expected pod to be not pending, got instead:
+              <*v1.Pod | 0x2149ab210a08>: 
+                  metadata:
+                    creationTimestamp: "2026-12-17T13:29:34Z"
+                    generation: 1
+                    managedFields:
+                    - apiVersion: v1
+                      fieldsType: FieldsV1
+                      fieldsV1:
+                        f:spec:
+                          f:containers:
+                            k:{"name":"agnhost"}:
+                              .: {}
+                              f:args: {}
+                              f:image: {}
+                              f:imagePullPolicy: {}
+                              f:name: {}
+                              f:ports:
+                                .: {}
+                                k:{"containerPort":8080,"protocol":"TCP"}:
+                                  .: {}
+                                  f:containerPort: {}
+                                  f:hostIP: {}
+                                  f:hostPort: {}
+                                  f:protocol: {}
+                              f:readinessProbe:
+                                .: {}
+                                f:failureThreshold: {}
+                                f:httpGet:
+                                  .: {}
+                                  f:path: {}
+                                  f:port: {}
+                                  f:protocol: {}
+                                  f:scheme: {}
+                                f:periodSeconds: {}
+                                f:successThreshold: {}
+                                f:timeoutSeconds: {}
+                              f:resources: {}
+                              f:terminationMessagePath: {}
+                              f:terminationMessagePolicy: {}
+                          f:dnsPolicy: {}
+                          f:enableServiceLinks: {}
+                          f:nodeSelector: {}
+                          f:restartPolicy: {}
+                          f:schedulerName: {}
+                          f:securityContext: {}
+                          f:terminationGracePeriodSeconds: {}
+                      manager: e2e.test
+                      operation: Update
+                      time: "2026-12-17T13:29:34Z"
+                    - apiVersion: v1
+                      fieldsType: FieldsV1
+                      fieldsV1:
+                        f:status:
+                          f:conditions:
+                            .: {}
+                            k:{"type":"PodScheduled"}:
+                              .: {}
+                              f:lastProbeTime: {}
+                              f:lastTransitionTime: {}
+                              f:message: {}
+                              f:observedGeneration: {}
+                              f:reason: {}
+                              f:status: {}
+                              f:type: {}
+                      manager: kube-scheduler
+                      operation: Update
+                      subresource: status
+                      time: "2026-12-17T13:29:34Z"
+                    name: pod5
+                    namespace: sched-pred-4558
+                    resourceVersion: "23239"
+                    uid: b79d127a-10c9-4296-8c17-64c9d3d7bb51
+                  spec:
+                    containers:
+                    - args:
+                      - netexec
+                      - --http-port=8080
+                      - --udp-port=8080
+                      image: registry.k8s.io/e2e-test-images/agnhost:2.68.0
+                      imagePullPolicy: IfNotPresent
+                      name: agnhost
+                      ports:
+                      - containerPort: 8080
+                        hostIP: 172.16.131.230
+                        hostPort: 54322
+                        protocol: TCP
+                      readinessProbe:
+                        failureThreshold: 3
+                        httpGet:
+                          path: /hostname
+                          port: 8080
+                          protocol: HTTP1
+                          scheme: HTTP
+                        periodSeconds: 10
+                        successThreshold: 1
+                        timeoutSeconds: 1
+                      resources: {}
+                      terminationMessagePath: /dev/termination-log
+                      terminationMessagePolicy: File
+                      volumeMounts:
+                      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+                        name: kube-api-access-npmj7
+                        readOnly: true
+                    dnsPolicy: ClusterFirst
+                    enableServiceLinks: true
+                    nodeSelector:
+                      kubernetes.io/e2e-e46b1576-3b45-4359-b5b4-0fcaf9ff0edb: "95"
+                    preemptionPolicy: PreemptLowerPriority
+                    priority: 0
+                    restartPolicy: Always
+                    schedulerName: default-scheduler
+                    securityContext: {}
+                    serviceAccount: default
+                    serviceAccountName: default
+                    terminationGracePeriodSeconds: 30
+                    tolerations:
+                    - effect: NoExecute
+                      key: node.kubernetes.io/not-ready
+                      operator: Exists
+                      tolerationSeconds: 300
+                    - effect: NoExecute
+                      key: node.kubernetes.io/unreachable
+                      operator: Exists
+                      tolerationSeconds: 300
+                    volumes:
+                    - name: kube-api-access-npmj7
+                      projected:
+                        defaultMode: 420
+                        sources:
+                        - serviceAccountToken:
+                            expirationSeconds: 3607
+                            path: token
+                        - configMap:
+                            items:
+                            - key: ca.crt
+                              path: ca.crt
+                            name: kube-root-ca.crt
+                        - downwardAPI:
+                            items:
+                            - fieldRef:
+                                apiVersion: v1
+                                fieldPath: metadata.namespace
+                              path: namespace
+                  status:
+                    conditions:
+                    - lastProbeTime: null
+                      lastTransitionTime: "2026-12-17T13:29:34Z"
+                      message: '0/3 nodes are available: 1 node(s) didn''t have free ports for the requested
+                        pod ports, 2 node(s) didn''t match Pod''s node affinity/selector. preemption:
+                        0/3 nodes are available: 1 No preemption victims found for incoming pod, 2 Preemption
+                        is not helpful for scheduling.'
+                      observedGeneration: 1
+                      reason: Unschedulable
+                      status: "False"
+                      type: PodScheduled
+                    phase: Pending
+                    qosClass: BestEffort
+        << End Additional Progress Reports
+  ------------------------------
+•SSSSSS•SS••S•SSSS•SS•SSSS••SS•SSSS•SSSS•SSSS•SSSS•SSSSSSSSSSSS•SS•SSSS•SS•SS••S•SSSSS•SSSSS•S•S•S••••SSSSSS•SS•SSSSSSS••S••SSSSSS•SSSSSSSSS•S••S•SSSSSSS••SSSSSS•SSS•SS•SSSSSSSS•SSS•SSS••SSSSSS•SSSSSSSSSSSSSSSS•SSSSSSS•S•SS•S•S•SSSSS••SSSSSSSSSSSSSSSS•••SSSSSSSSSS•SSSSSSSSS•SS•SSSSSSSS•SSSS•SSSSSSSSSS•SSSSSSSSSSSSSSSSSSSS•SSS•SSSSSSSSSS•S•SSSSSSSS•SSSSSSSSSS•SS••SSSSSSSSSS•SSSSSSSS•SSSS•SSSSS•••SSSSSSSSS•SSS••SSSS•SS•SSSS•SSSSS•SSSSSSSS•SSSS••S•SSSS••SSSSSSSS•SSSS•SSSS•SSSS•SSSSS•SSS•SSSSS•••SSSSSSSSSSS•SSSSSS•SSS•SS••SS•SSSSSS•SS•SSSSSS•SSSS•SSSSS•SSSSSSSSSSSSSS••SSSSS•S•SSSS•SSSSSSSS••SS
+  ------------------------------
+  You've requested a progress report:
+    [sig-api-machinery] ResourceQuota should apply changes to a resourcequota status [Conformance] (Spec Runtime: 3m2.888s)
+      k8s.io/kubernetes/test/e2e/apimachinery/resource_quota.go:1078
+      In [It] (Node Runtime: 3m2.693s)
+        k8s.io/kubernetes/test/e2e/apimachinery/resource_quota.go:1078
+        At [By Step] Repatching "e2e-rq-status-prkzr" /status before checking Spec is unchanged (Step Runtime: 3m2.501s)
+          k8s.io/kubernetes/test/e2e/apimachinery/resource_quota.go:1216
+
+        Begin Captured GinkgoWriter Output >>
+          ...
+          I1217 14:01:18.368421      23 resource_quota.go:1275] ResourceQuota "e2e-rq-status-prkzr" Spec and Status does not match: &v1.ResourceQuota{TypeMeta:v1.TypeMeta{Kind:"", APIVersion:""}, ObjectMeta:v1.ObjectMeta{Name:"e2e-rq-status-prkzr", GenerateName:"", Namespace:"resourcequota-6297", SelfLink:"", UID:"2114af38-93f6-46d6-a67d-9247a72c8ff4", ResourceVersion:"34789", Generation:0, CreationTimestamp:time.Date(2026, time.December, 17, 13, 58, 23, 0, time.Local), DeletionTimestamp:<nil>, DeletionGracePeriodSeconds:(*int64)(nil), Labels:map[string]string{"e2e-rq-label":"e2e-rq-status-prkzr"}, Annotations:map[string]string(nil), OwnerReferences:[]v1.OwnerReference(nil), Finalizers:[]string(nil), ManagedFields:[]v1.ManagedFieldsEntry{v1.ManagedFieldsEntry{Manager:"e2e.test", Operation:"Update", APIVersion:"v1", Time:time.Date(2026, time.December, 17, 13, 58, 23, 0, time.Local), FieldsType:"FieldsV1", FieldsV1:(*v1.FieldsV1)(0x2149ad2522e0), Subresource:""}, v1.ManagedFieldsEntry{Manager:"e2e.test", Operation:"Update", APIVersion:"v1", Time:time.Date(2026, time.December, 17, 13, 58, 23, 0, time.Local), FieldsType:"FieldsV1", FieldsV1:(*v1.FieldsV1)(0x2149ad2522e8), Subresource:"status"}, v1.ManagedFieldsEntry{Manager:"kube-controller-manager", Operation:"Update", APIVersion:"v1", Time:time.Date(2026, time.December, 17, 13, 58, 23, 0, time.Local), FieldsType:"FieldsV1", FieldsV1:(*v1.FieldsV1)(0x2149ad2522f0), Subresource:"status"}}}, Spec:v1.ResourceQuotaSpec{Hard:v1.ResourceList{"cpu":resource.Quantity{i:resource.int64Amount{value:1, scale:0}, d:resource.infDecAmount{Dec:(*inf.Dec)(nil)}, s:resource.cachedString{str:"1", format:0x3}, Format:"DecimalSI"}, "memory":resource.Quantity{i:resource.int64Amount{value:1073741824, scale:0}, d:resource.infDecAmount{Dec:(*inf.Dec)(nil)}, s:resource.cachedString{str:"1Gi", format:0x2}, Format:"BinarySI"}}, Scopes:[]v1.ResourceQuotaScope(nil), ScopeSelector:(*v1.ScopeSelector)(nil)}, Status:v1.ResourceQuotaStatus{Hard:v1.ResourceList{"cpu":resource.Quantity{i:resource.int64Amount{value:2, scale:0}, d:resource.infDecAmount{Dec:(*inf.Dec)(nil)}, s:resource.cachedString{str:"2", format:0x3}, Format:"DecimalSI"}, "memory":resource.Quantity{i:resource.int64Amount{value:2147483648, scale:0}, d:resource.infDecAmount{Dec:(*inf.Dec)(nil)}, s:resource.cachedString{str:"2Gi", format:0x2}, Format:"BinarySI"}}, Used:v1.ResourceList{"cpu":resource.Quantity{i:resource.int64Amount{value:0, scale:0}, d:resource.infDecAmount{Dec:(*inf.Dec)(nil)}, s:resource.cachedString{str:"0", format:0x3}, Format:"DecimalSI"}, "memory":resource.Quantity{i:resource.int64Amount{value:0, scale:0}, d:resource.infDecAmount{Dec:(*inf.Dec)(nil)}, s:resource.cachedString{str:"0", format:0x3}, Format:"DecimalSI"}}}}
+          E1217 14:01:18.590968      23 retrywatcher.go:176] "Watch failed" err="context canceled"
+          E1217 14:01:19.591326      23 retrywatcher.go:176] "Watch failed" err="context canceled"
+          E1217 14:01:20.591886      23 retrywatcher.go:176] "Watch failed" err="context canceled"
+          E1217 14:01:21.592208      23 retrywatcher.go:176] "Watch failed" err="context canceled"
+          E1217 14:01:22.592628      23 retrywatcher.go:176] "Watch failed" err="context canceled"
+          I1217 14:01:23.366106      23 resource_quota.go:1275] ResourceQuota "e2e-rq-status-prkzr" Spec and Status does not match: &v1.ResourceQuota{TypeMeta:v1.TypeMeta{Kind:"", APIVersion:""}, ObjectMeta:v1.ObjectMeta{Name:"e2e-rq-status-prkzr", GenerateName:"", Namespace:"resourcequota-6297", SelfLink:"", UID:"2114af38-93f6-46d6-a67d-9247a72c8ff4", ResourceVersion:"34789", Generation:0, CreationTimestamp:time.Date(2026, time.December, 17, 13, 58, 23, 0, time.Local), DeletionTimestamp:<nil>, DeletionGracePeriodSeconds:(*int64)(nil), Labels:map[string]string{"e2e-rq-label":"e2e-rq-status-prkzr"}, Annotations:map[string]string(nil), OwnerReferences:[]v1.OwnerReference(nil), Finalizers:[]string(nil), ManagedFields:[]v1.ManagedFieldsEntry{v1.ManagedFieldsEntry{Manager:"e2e.test", Operation:"Update", APIVersion:"v1", Time:time.Date(2026, time.December, 17, 13, 58, 23, 0, time.Local), FieldsType:"FieldsV1", FieldsV1:(*v1.FieldsV1)(0x2149ad252308), Subresource:""}, v1.ManagedFieldsEntry{Manager:"e2e.test", Operation:"Update", APIVersion:"v1", Time:time.Date(2026, time.December, 17, 13, 58, 23, 0, time.Local), FieldsType:"FieldsV1", FieldsV1:(*v1.FieldsV1)(0x2149ad252310), Subresource:"status"}, v1.ManagedFieldsEntry{Manager:"kube-controller-manager", Operation:"Update", APIVersion:"v1", Time:time.Date(2026, time.December, 17, 13, 58, 23, 0, time.Local), FieldsType:"FieldsV1", FieldsV1:(*v1.FieldsV1)(0x2149ad252318), Subresource:"status"}}}, Spec:v1.ResourceQuotaSpec{Hard:v1.ResourceList{"cpu":resource.Quantity{i:resource.int64Amount{value:1, scale:0}, d:resource.infDecAmount{Dec:(*inf.Dec)(nil)}, s:resource.cachedString{str:"1", format:0x3}, Format:"DecimalSI"}, "memory":resource.Quantity{i:resource.int64Amount{value:1073741824, scale:0}, d:resource.infDecAmount{Dec:(*inf.Dec)(nil)}, s:resource.cachedString{str:"1Gi", format:0x2}, Format:"BinarySI"}}, Scopes:[]v1.ResourceQuotaScope(nil), ScopeSelector:(*v1.ScopeSelector)(nil)}, Status:v1.ResourceQuotaStatus{Hard:v1.ResourceList{"cpu":resource.Quantity{i:resource.int64Amount{value:2, scale:0}, d:resource.infDecAmount{Dec:(*inf.Dec)(nil)}, s:resource.cachedString{str:"2", format:0x3}, Format:"DecimalSI"}, "memory":resource.Quantity{i:resource.int64Amount{value:2147483648, scale:0}, d:resource.infDecAmount{Dec:(*inf.Dec)(nil)}, s:resource.cachedString{str:"2Gi", format:0x2}, Format:"BinarySI"}}, Used:v1.ResourceList{"cpu":resource.Quantity{i:resource.int64Amount{value:0, scale:0}, d:resource.infDecAmount{Dec:(*inf.Dec)(nil)}, s:resource.cachedString{str:"0", format:0x3}, Format:"DecimalSI"}, "memory":resource.Quantity{i:resource.int64Amount{value:0, scale:0}, d:resource.infDecAmount{Dec:(*inf.Dec)(nil)}, s:resource.cachedString{str:"0", format:0x3}, Format:"DecimalSI"}}}}
+          E1217 14:01:23.593460      23 retrywatcher.go:176] "Watch failed" err="context canceled"
+          E1217 14:01:24.594260      23 retrywatcher.go:176] "Watch failed" err="context canceled"
+          E1217 14:01:25.594095      23 retrywatcher.go:176] "Watch failed" err="context canceled"
+        << End Captured GinkgoWriter Output
+
+        Spec Goroutine
+        goroutine 31556 [select, 2 minutes]
+          k8s.io/apimachinery/pkg/util/wait.loopConditionUntilContext({0x72fdaa8, 0x2149ad562540}, {0x72f3b70, 0x2149af4faac0}, 0x1, 0x0, 0x2149ab213da0)
+            k8s.io/apimachinery/pkg/util/wait/loop.go:66
+          k8s.io/apimachinery/pkg/util/wait.PollUntilContextTimeout({0x72fdf08?, 0x2149abda0f90?}, 0x12a05f200, 0x2149aded6a50?, 0x1, 0x2149ae6e7da0)
+            k8s.io/apimachinery/pkg/util/wait/poll.go:48
+        > k8s.io/kubernetes/test/e2e/apimachinery.init.func29.16({0x72fdf08, 0x2149abda0f90})
+            k8s.io/kubernetes/test/e2e/apimachinery/resource_quota.go:1257
+          github.com/onsi/ginkgo/v2/internal.extractBodyFunction.func2({0x7306f80?, 0x2149abda0f90?})
+            github.com/onsi/ginkgo/v2@v2.33.0/internal/node.go:578
+          github.com/onsi/ginkgo/v2/internal.(*Suite).runNode.func3()
+            github.com/onsi/ginkgo/v2@v2.33.0/internal/suite.go:946
+          github.com/onsi/ginkgo/v2/internal.(*Suite).runNode in goroutine 717
+            github.com/onsi/ginkgo/v2@v2.33.0/internal/suite.go:911
+  ------------------------------
+•SSSS•S•S•SSS•S•SSSSSSSSSSS•S•S•SSSS•SSSSSSSSSSSSSSSSSSSSS•SSSSSSSSSSSSSSSSS•SSSSSSS•SSSS•SSSS•SSSSS•••SS•SSSSSSSSSSSSSSSSSSSSSSSSSSS••S•SS••SSSSSS•SSSSSSSSSSSSSSSSS•SS••SSSSSS••SS•SSSSSSSSS•SSSSSSS•••S••••SSSSS•SSSSSSSSSSSSS•SSSSS•SSSSSSSS•SSSSSS•SS•SSSS•SS••SSSS•SS•S••SSS••SSSSSSS•SSSSSSSS•S•SSSS•SSSSSSS•SSSSSSSSSS•SSSSSSSSSSSSS•SSSSSSSSS•SS•SSSSSSSSSSSSSSSSSSSSS••S•SS•SS•SS•SSSSSSSS•SSSSSSSSSSSSSS•SSSSSSS•SSSSSS•S•SSSSSSSSSSSSSSS••SSSSSSSSSSSSS•SSSSSSSS••••SSSSSSSSSSSSSSSSSSSSSSS••SSS•SS•SSSSSSSSSS•SSSSSSS•SSSSSSS•SSSSSSSS•SS•SSSS•SSSSS•SSSS•SSSSSS•••SSS•SSSSSSS•S•S•SSSSSSSSSSSSSS•SSSS•SSSSSSSSSSSS•SSSSSSSSSSSSS•SSSSSS•SSSSSSS•••SSS•SSSSSSSSSS•SS••SSSSSS••SSS•S•SSSSSSSSSS•SSSS•SSS•SSSSSS•S•SSS•SSSSSS•SSSS•SSSSSS•SSSSSSSS•SSSS•S•SSSSSS•SSSSSSSSS•SSSSS•SSSSSSSSSSSSSSSSS•SSSS•SSSSSSSSSSS•SS•SSSS•SS•SSSSSS•SSS•SSSSSS••SSS••SS•SSS•SSSSSS•S•SSSSSSSSSSSSSS•S•SSSSSSSSSSS•S•S•SSSSSSSSSS••SSSSS•SSSSSSSSSSSS•SS•SSSSSSSS•SS••SSSSSSSSSSSSSSSSSSS•••SS•S•SSSSSSSSSSS•SSSSS•S•SSS•SSSSS•SSSSSSSSSSSSSS•SS•S•SS••SSSSSSSSSSS••SSSSSSSSSSSS•S•SSSSSSS•SSSSSSSSSSSS•SS•SSSSS•SSS
+
+Ran 467 of 3303 Specs in 7223.291 seconds
+SUCCESS! -- 467 Passed | 0 Failed | 0 Pending | 2836 Skipped
+PASS
+
+Ginkgo ran 1 suite in 2h0m24.781104355s
+Test Suite Passed
