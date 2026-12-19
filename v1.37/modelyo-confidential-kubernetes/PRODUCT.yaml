@@ -1,0 +1,13 @@
+---
+vendor: "Modelyo Ltd."
+name: "Modelyo Confidential Kubernetes"
+version: "v1.19.1"
+type: "hosted platform"
+description: >-
+  Managed Kubernetes on Modelyo Confidential Cloud: k3s clusters whose
+  control plane and worker nodes run as Intel TDX confidential VMs in an
+  attested customer workspace.
+website_url: "https://modelyo.com"
+documentation_url: "https://docs.modelyo.com"
+contact_email_address: "artem@modelyo.com"
+product_logo_url: "https://modelyo.com/brand/modelyo-lockup-dark.svg"
